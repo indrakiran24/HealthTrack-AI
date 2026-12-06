@@ -37,9 +37,6 @@ st.set_page_config(
 
 CUSTOM_CSS = """
 <style>
-    .main {
-        background-color: #f7fafc;
-    }
     .hero-header {
         background: linear-gradient(135deg, #0f4c81 0%, #1b7a8c 100%);
         color: #ffffff;
@@ -140,6 +137,11 @@ def clear_symptom_selection() -> None:
     """Reset symptom selection and previous prediction state."""
     st.session_state["selected_symptom_keys"] = []
     st.session_state["last_result"] = None
+    st.session_state["validation_error"] = ""
+
+
+def clear_validation_error() -> None:
+    """Clear any prior empty-input validation message when selection changes."""
     st.session_state["validation_error"] = ""
 
 
@@ -359,6 +361,7 @@ def main() -> None:
         options=ALL_SELECTABLE_SYMPTOMS,
         format_func=format_symptom_name,
         key="selected_symptom_keys",
+        on_change=clear_validation_error,
         placeholder="Search or select one or more symptoms...",
     )
 

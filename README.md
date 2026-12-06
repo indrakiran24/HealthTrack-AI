@@ -65,6 +65,8 @@ Health Tracker Ai/
 ├── README.md                           # Project documentation
 ├── SUBMISSION_CHECKLIST.md             # Assessment verification checklist
 ├── .gitignore                          # Git exclusions (.venv, __pycache__, etc.)
+├── .streamlit/
+│   └── config.toml                     # Light healthcare theme & telemetry disabled
 │
 ├── data/
 │   └── symptoms_dataset.csv            # Synthetic dataset (960 cases, 8 conditions)
@@ -109,7 +111,7 @@ Health Tracker Ai/
   6. `Tension Headache`
   7. `Acute Bronchitis`
   8. `Sinusitis`
-- **Generation Method:** [`src/generate_dataset.py`](src/generate_dataset.py) samples symptoms per condition using probabilistic symptom profiles plus baseline noise (`0.03`) with fixed seed `42`, ensuring realistic symptom overlap across conditions.
+- **Generation Method:** [`src/generate_dataset.py`](src/generate_dataset.py) samples symptoms per condition using probabilistic symptom profiles plus baseline noise (`0.03`) with fixed seed `42`, ensuring realistic symptom overlap across conditions. Because cases are drawn independently from narrow per-condition profiles, the 960 rows contain **762 unique `(symptom_set, condition)` combinations** (198 duplicate symptom sets).
 - **Limitation:** The dataset is synthetic and **not** derived from real medical records or clinical studies.
 
 ---
@@ -146,12 +148,12 @@ Implemented in [`src/train_model.py`](src/train_model.py):
 5. Saves `{"model", "encoder", "classes", "known_symptoms", "random_seed", "metrics"}` to `models/symptom_model.joblib` and saves metrics to `models/model_metrics.json`.
 
 **Observed Test-Set Results (Synthetic Split):**
-- **Accuracy:** `0.9531` (95.31%)
+- **Accuracy:** `0.9531` (95.31%) — `0.9385` on the 130 strictly unseen symptom combinations and `0.9839` on the 62 test rows whose symptom set also appeared in training
 - **Precision (Weighted):** `0.9565`
 - **Recall (Weighted):** `0.9531`
 - **F1-Score (Weighted):** `0.9519`
 
-> *Reminder:* Performance on synthetic test rows reflects separability of the generated symptom profiles and does **not** represent clinical diagnostic accuracy on real patients.
+> *Reminder:* High accuracy on this synthetic split reflects strong separability of the generated symptom profiles plus 32.3% exact symptom-set overlap between train and test rows, and does **not** represent clinical diagnostic accuracy on real patients.
 
 ---
 
@@ -176,6 +178,9 @@ cd "c:\Users\intur\Desktop\Health Tracker Ai"
 # 2. Create and activate a virtual environment
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+
+# If Windows PowerShell blocks Activate.ps1, allow scripts for this session only:
+# Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass; .\.venv\Scripts\Activate.ps1
 
 # 3. Install dependencies
 pip install -r requirements.txt

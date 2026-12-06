@@ -188,18 +188,51 @@ def test_prediction_failure_handling(tmp_path):
 
 
 def test_emergency_symptom_handling(trained_environment):
-    """12. Emergency symptoms trigger urgent flag and suppress routine predictions."""
+    """12. Emergency symptoms (alone and combined) suppress routine predictions."""
     for emergency_sym in EMERGENCY_SYMPTOMS:
         assert detect_emergency_symptoms([emergency_sym]) == [emergency_sym]
 
-        result = predict_conditions(
-            selected_symptoms=[emergency_sym, "cough"],
+        solo_result = predict_conditions(
+            selected_symptoms=[emergency_sym],
             model_artifact=trained_environment["artifact"],
         )
-        assert result.success is False
-        assert result.is_emergency is True
-        assert emergency_sym in result.emergency_symptoms
-        assert result.predictions == []
+        assert solo_result.success is False
+        assert solo_result.is_emergency is True
+        assert emergency_sym in solo_result.emergency_symptoms
+        assert solo_result.predictions == []
+
+        combined_result = predict_conditions(
+            selected_symptoms=[emergency_sym, "cough", "fever"],
+            model_artifact=trained_environment["artifact"],
+        )
+        assert combined_result.success is False
+        assert combined_result.is_emergency is True
+        assert emergency_sym in combined_result.emergency_symptoms
+        assert combined_result.predictions == []
+
+
+def test_predictions_come_directly_from_saved_model(trained_environment):
+    """13b. Predictions match direct predict_proba() output from saved Joblib file."""
+    model_path = trained_environment["model_path"]
+    artifact = load_model_artifact(model_path)
+    symptoms = ["cough", "mucus_production", "mild_wheezing"]
+
+    result = predict_conditions(
+        selected_symptoms=symptoms,
+        model_artifact=None,
+        model_path=model_path,
+    )
+    assert result.success is True
+
+    X = transform_symptoms(artifact["encoder"], [symptoms])
+    probs = artifact["model"].predict_proba(X)[0]
+    expected_top_idx = int(probs.argmax())
+    expected_top_condition = str(artifact["model"].classes_[expected_top_idx])
+    expected_top_score = round(float(probs[expected_top_idx]), 4)
+
+    assert result.predictions[0]["condition"] == expected_top_condition
+    assert result.predictions[0]["confidence"] == expected_top_score
+    assert sum(p["confidence"] for p in result.predictions) <= 1.0001
 
 
 def test_csv_result_generation(trained_environment):
@@ -227,8 +260,9 @@ def test_csv_result_generation(trained_environment):
         "predicted_condition",
         "confidence_score",
         "confidence_percentage",
+        "educational_notice",
     }
-    assert expected_cols.issubset(parsed.columns)
+    assert set(parsed.columns) == expected_cols
     assert (parsed["timestamp"] == result.timestamp).all()
     assert parsed["predicted_condition"].tolist() == [p["condition"] for p in result.predictions]
     assert parsed["confidence_score"].tolist() == [p["confidence"] for p in result.predictions]
