@@ -1,4 +1,4 @@
-# HealthTrack AI — Machine Learning Symptom Checker
+# HealthTrack AI  Machine Learning Symptom Checker
 
 > **Educational Disclaimer:** This application is for educational purposes only and is not a medical diagnosis. The underlying dataset is synthetically generated and has not been clinically validated. Always seek professional medical advice for health concerns.
 
