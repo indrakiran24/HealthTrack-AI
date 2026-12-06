@@ -148,12 +148,13 @@ Implemented in [`src/train_model.py`](src/train_model.py):
 5. Saves `{"model", "encoder", "classes", "known_symptoms", "random_seed", "metrics"}` to `models/symptom_model.joblib` and saves metrics to `models/model_metrics.json`.
 
 **Observed Test-Set Results (Synthetic Split):**
+
 - **Accuracy:** `0.9531` (95.31%) — `0.9385` on the 130 strictly unseen symptom combinations and `0.9839` on the 62 test rows whose symptom set also appeared in training
 - **Precision (Weighted):** `0.9565`
 - **Recall (Weighted):** `0.9531`
 - **F1-Score (Weighted):** `0.9519`
 
-> *Reminder:* High accuracy on this synthetic split reflects strong separability of the generated symptom profiles plus 32.3% exact symptom-set overlap between train and test rows, and does **not** represent clinical diagnostic accuracy on real patients.
+> _Reminder:_ High accuracy on this synthetic split reflects strong separability of the generated symptom profiles plus 32.3% exact symptom-set overlap between train and test rows, and does **not** represent clinical diagnostic accuracy on real patients.
 
 ---
 
@@ -173,7 +174,7 @@ Implemented in [`src/predict.py`](src/predict.py):
 
 ```powershell
 # 1. Navigate into the project directory
-cd "c:\Users\intur\Desktop\Health Tracker Ai"
+cd "C:\path\to\Health Tracker Ai"
 
 # 2. Create and activate a virtual environment
 python -m venv .venv
@@ -244,9 +245,9 @@ pytest -v
 
 ## 18. AI Tools Usage
 
-> *Note for evaluator / submission review: Update this disclosure if you make additional manual edits before final submission.*
+> _Note for evaluator / submission review: Update this disclosure if you make additional manual edits before final submission._
 
-- **AI Tools Used:** Antigravity AI coding assistant (Google Deepmind).
+- **AI Tools Used:** Google Antigravity.
 - **AI-Assisted Parts:** Initial project scaffolding, synthetic dataset generation logic (`src/generate_dataset.py`), preprocessing and Logistic Regression pipeline (`src/preprocessing.py`, `src/train_model.py`, `src/predict.py`), Streamlit UI (`app.py`), automated Pytest tests (`tests/`), and draft documentation (`README.md`, `docs/`, `SUBMISSION_CHECKLIST.md`).
 - **Automated Execution & Verification Performed:** Dependencies were installed in `.venv`, the synthetic dataset was generated, the Logistic Regression model was trained and evaluated on a held-out split, and all automated unit and Streamlit UI tests were executed with `pytest -v`.
-- **Manual Review / Changes (to be verified by submitter):** *[Submitter: review all source files, test the Streamlit app in your browser, record your demo video, and record any manual adjustments you make here.]*
+- **Manual Review / Changes (to be verified by submitter):** _[Submitter: review all source files, test the Streamlit app in your browser, record your demo video, and record any manual adjustments you make here.]_
