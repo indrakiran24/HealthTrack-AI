@@ -1,0 +1,171 @@
+{
+  "dataset_size": 960,
+  "train_size": 768,
+  "test_size": 192,
+  "num_features": 26,
+  "num_classes": 8,
+  "random_seed": 42,
+  "accuracy": 0.9531,
+  "precision_weighted": 0.9565,
+  "recall_weighted": 0.9531,
+  "f1_weighted": 0.9519,
+  "precision_macro": 0.9565,
+  "recall_macro": 0.9531,
+  "f1_macro": 0.9519,
+  "class_labels": [
+    "Acute Bronchitis",
+    "Acute Gastroenteritis",
+    "Common Cold",
+    "Influenza (Flu)",
+    "Migraine",
+    "Seasonal Allergies",
+    "Sinusitis",
+    "Tension Headache"
+  ],
+  "confusion_matrix": [
+    [
+      18,
+      0,
+      4,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      24,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      21,
+      0,
+      0,
+      1,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      24,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      24,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      24,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      24,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      24
+    ]
+  ],
+  "classification_report": {
+    "Acute Bronchitis": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1-score": 0.8571428571428571,
+      "support": 24.0
+    },
+    "Acute Gastroenteritis": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 24.0
+    },
+    "Common Cold": {
+      "precision": 0.84,
+      "recall": 0.875,
+      "f1-score": 0.8571428571428571,
+      "support": 24.0
+    },
+    "Influenza (Flu)": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 24.0
+    },
+    "Migraine": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 24.0
+    },
+    "Seasonal Allergies": {
+      "precision": 0.9230769230769231,
+      "recall": 1.0,
+      "f1-score": 0.96,
+      "support": 24.0
+    },
+    "Sinusitis": {
+      "precision": 0.8888888888888888,
+      "recall": 1.0,
+      "f1-score": 0.9411764705882353,
+      "support": 24.0
+    },
+    "Tension Headache": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 24.0
+    },
+    "accuracy": 0.953125,
+    "macro avg": {
+      "precision": 0.9564957264957265,
+      "recall": 0.953125,
+      "f1-score": 0.9519327731092437,
+      "support": 192.0
+    },
+    "weighted avg": {
+      "precision": 0.9564957264957265,
+      "recall": 0.953125,
+      "f1-score": 0.9519327731092436,
+      "support": 192.0
+    }
+  },
+  "note": "Metrics are computed on a held-out split of synthetic data and do not represent clinical accuracy on real patients."
+}

@@ -1,0 +1,961 @@
+sample_id,symptoms,condition
+1,mild_wheezing;sore_throat;mild_dizziness;cough;mucus_production;fatigue;nasal_congestion,Acute Bronchitis
+2,nausea;diarrhea;fatigue;loss_of_appetite,Acute Gastroenteritis
+3,mild_dizziness;itchy_eyes;nasal_congestion;runny_nose;body_aches;watery_eyes;headache,Seasonal Allergies
+4,nasal_congestion;fatigue;mucus_production;fever;runny_nose;sore_throat;loss_of_smell,Sinusitis
+5,loss_of_smell;mucus_production;facial_pressure;runny_nose;headache;nasal_congestion;cough;fatigue,Sinusitis
+6,nasal_congestion;runny_nose;sneezing;watery_eyes,Seasonal Allergies
+7,chills;headache;fever;fatigue,Influenza (Flu)
+8,diarrhea;sneezing;runny_nose;watery_eyes;itchy_eyes,Seasonal Allergies
+9,nasal_congestion;sneezing;sore_throat;cough,Common Cold
+10,fatigue;mucus_production;runny_nose;facial_pressure;nasal_congestion,Sinusitis
+11,sensitivity_to_sound;throbbing_pain;headache;mild_dizziness,Migraine
+12,nasal_congestion;runny_nose;sensitivity_to_sound;sore_throat;sneezing;watery_eyes;fatigue;abdominal_cramps;headache,Common Cold
+13,body_aches;loss_of_appetite;headache;fever;chills;sore_throat;fatigue,Influenza (Flu)
+14,facial_pressure;fatigue;headache;mucus_production;nasal_congestion,Sinusitis
+15,neck_stiffness;nausea;sensitivity_to_sound;throbbing_pain;sensitivity_to_light;headache;vomiting,Migraine
+16,mild_dizziness;runny_nose;loss_of_appetite;headache;nausea;sensitivity_to_sound;throbbing_pain;fatigue,Migraine
+17,sneezing;sore_throat;fatigue;nasal_congestion,Common Cold
+18,abdominal_cramps;mild_dizziness;diarrhea;fatigue;nausea,Acute Gastroenteritis
+19,mucus_production;body_aches;cough;fatigue;sneezing;sore_throat;runny_nose,Acute Bronchitis
+20,facial_pressure;headache;cough;nasal_congestion;loss_of_smell;mucus_production,Sinusitis
+21,headache;nasal_congestion;facial_pressure;runny_nose;mucus_production,Sinusitis
+22,cough;throbbing_pain;body_aches;headache;chills;mild_wheezing;fever;fatigue,Influenza (Flu)
+23,cough;fatigue;body_aches;mild_wheezing;mucus_production,Acute Bronchitis
+24,itchy_eyes;sneezing;runny_nose;throbbing_pain;nausea;watery_eyes,Seasonal Allergies
+25,mild_wheezing;sore_throat;mucus_production;cough;fatigue,Acute Bronchitis
+26,nasal_congestion;runny_nose;sneezing;loss_of_appetite,Common Cold
+27,loss_of_appetite;fever;fatigue;body_aches;headache;cough,Influenza (Flu)
+28,throbbing_pain;mild_dizziness;sensitivity_to_light;nausea;headache,Migraine
+29,nasal_congestion;facial_pressure;fatigue;headache;loss_of_smell;runny_nose;mucus_production,Sinusitis
+30,sneezing;runny_nose;headache;sore_throat;fatigue;sensitivity_to_light;nasal_congestion,Common Cold
+31,itchy_eyes;headache;neck_stiffness,Tension Headache
+32,nasal_congestion;cough;mucus_production;sore_throat;headache,Common Cold
+33,headache;neck_stiffness;fatigue,Tension Headache
+34,fatigue;chills;loss_of_appetite;headache;fever,Influenza (Flu)
+35,sore_throat;mild_wheezing;fatigue;cough;mucus_production,Acute Bronchitis
+36,neck_stiffness;mild_dizziness;headache,Tension Headache
+37,sore_throat;watery_eyes;itchy_eyes;headache;sneezing;nasal_congestion;throbbing_pain,Seasonal Allergies
+38,nasal_congestion;sneezing;sensitivity_to_light;sore_throat,Common Cold
+39,cough;fever;headache;loss_of_appetite;body_aches;chills,Influenza (Flu)
+40,loss_of_appetite;fatigue;cough;headache;fever;runny_nose;mucus_production;loss_of_smell;facial_pressure;nasal_congestion,Sinusitis
+41,headache;fatigue;nausea;throbbing_pain;mild_dizziness;sensitivity_to_light;sensitivity_to_sound,Migraine
+42,cough;sore_throat;runny_nose;fatigue;nasal_congestion,Common Cold
+43,neck_stiffness;headache,Tension Headache
+44,fatigue;neck_stiffness;headache;mild_dizziness,Tension Headache
+45,cough;headache;fatigue;loss_of_appetite;body_aches;sore_throat;fever,Influenza (Flu)
+46,cough;facial_pressure;fever;sore_throat;runny_nose;loss_of_smell;headache;fatigue;nasal_congestion;mucus_production,Sinusitis
+47,sneezing;cough;sensitivity_to_sound;watery_eyes,Seasonal Allergies
+48,loss_of_appetite;fever;fatigue;cough;body_aches,Influenza (Flu)
+49,fatigue;cough;sore_throat;body_aches;nasal_congestion;mucus_production,Acute Bronchitis
+50,mild_wheezing;sensitivity_to_light;body_aches;fever;headache;fatigue;mild_dizziness;neck_stiffness,Tension Headache
+51,fatigue;loss_of_smell;nasal_congestion;fever;facial_pressure;headache,Sinusitis
+52,loss_of_smell;mucus_production;diarrhea;nasal_congestion;facial_pressure;headache,Sinusitis
+53,sore_throat;watery_eyes;itchy_eyes;sneezing,Seasonal Allergies
+54,sneezing;headache;itchy_eyes;chills;watery_eyes;runny_nose,Seasonal Allergies
+55,loss_of_appetite;diarrhea;vomiting;throbbing_pain;nausea;chills;abdominal_cramps;fatigue,Acute Gastroenteritis
+56,headache;sensitivity_to_light;throbbing_pain;sore_throat,Migraine
+57,fatigue;chills;fever;headache;body_aches;cough,Influenza (Flu)
+58,fatigue;headache,Tension Headache
+59,neck_stiffness;fatigue;sensitivity_to_sound;headache;loss_of_smell,Tension Headache
+60,sneezing;nasal_congestion;runny_nose;mucus_production;fever;watery_eyes;cough,Common Cold
+61,runny_nose;watery_eyes;nasal_congestion;sneezing,Seasonal Allergies
+62,sensitivity_to_sound;fever;cough;headache;body_aches;fatigue;sore_throat;loss_of_appetite;chills,Influenza (Flu)
+63,mild_wheezing;cough;fatigue;mucus_production;nasal_congestion,Acute Bronchitis
+64,runny_nose;cough;fatigue;headache;body_aches;chills;loss_of_appetite;fever,Influenza (Flu)
+65,runny_nose;nasal_congestion;watery_eyes;cough;itchy_eyes;sneezing,Seasonal Allergies
+66,watery_eyes;fever;mild_dizziness;vomiting;loss_of_appetite;nausea;abdominal_cramps;diarrhea,Acute Gastroenteritis
+67,sneezing;cough;sore_throat;sensitivity_to_sound;nasal_congestion;fatigue,Common Cold
+68,nasal_congestion;facial_pressure;sore_throat;loss_of_smell;mucus_production;runny_nose;fatigue;headache;cough,Sinusitis
+69,sensitivity_to_light;nausea;mild_dizziness;throbbing_pain;fatigue;headache,Migraine
+70,headache;mild_dizziness;sensitivity_to_sound;sensitivity_to_light;throbbing_pain,Migraine
+71,mucus_production;body_aches;nasal_congestion;mild_wheezing;diarrhea;itchy_eyes;cough,Acute Bronchitis
+72,mild_dizziness;neck_stiffness;fatigue;headache,Tension Headache
+73,mild_dizziness;loss_of_appetite;headache;neck_stiffness;facial_pressure,Tension Headache
+74,sneezing;nasal_congestion;itchy_eyes;runny_nose;cough,Seasonal Allergies
+75,fatigue;sensitivity_to_sound;neck_stiffness;mild_dizziness,Tension Headache
+76,diarrhea;abdominal_cramps;mild_dizziness;loss_of_appetite;vomiting;nausea;mucus_production,Acute Gastroenteritis
+77,mild_dizziness;nasal_congestion;mucus_production;headache;sore_throat;sneezing;runny_nose,Common Cold
+78,headache;fatigue,Tension Headache
+79,fever;sore_throat;sensitivity_to_light;cough;headache;chills;fatigue;body_aches;loss_of_appetite,Influenza (Flu)
+80,headache;nasal_congestion;facial_pressure;fatigue,Sinusitis
+81,runny_nose;nasal_congestion;sneezing;cough;watery_eyes;itchy_eyes,Seasonal Allergies
+82,sensitivity_to_sound;sensitivity_to_light;headache;nausea;facial_pressure,Migraine
+83,sensitivity_to_sound;sensitivity_to_light;mild_dizziness;headache;nausea;throbbing_pain,Migraine
+84,cough;sneezing;fatigue;watery_eyes;itchy_eyes,Seasonal Allergies
+85,sensitivity_to_sound;fatigue;sensitivity_to_light;headache;neck_stiffness;chills;nausea,Migraine
+86,sensitivity_to_light;facial_pressure;neck_stiffness;loss_of_appetite;mild_dizziness;headache,Tension Headache
+87,cough;sore_throat;body_aches;mild_wheezing;mucus_production,Acute Bronchitis
+88,neck_stiffness;headache;sensitivity_to_sound,Tension Headache
+89,cough;sneezing;sore_throat;nasal_congestion;runny_nose;fatigue,Common Cold
+90,mild_dizziness;sensitivity_to_light;headache;fatigue,Tension Headache
+91,vomiting;diarrhea;abdominal_cramps;loss_of_appetite;nausea;headache;fatigue,Acute Gastroenteritis
+92,mucus_production;mild_wheezing;cough,Acute Bronchitis
+93,sensitivity_to_light;fatigue;mild_dizziness;headache;nausea;throbbing_pain,Migraine
+94,mucus_production;sore_throat;fatigue;chills;cough;nasal_congestion;mild_wheezing,Acute Bronchitis
+95,sneezing;itchy_eyes;watery_eyes;runny_nose;fatigue,Seasonal Allergies
+96,headache;mild_wheezing;sensitivity_to_light;vomiting,Migraine
+97,watery_eyes;fever;diarrhea;sore_throat;mucus_production;fatigue;cough,Acute Bronchitis
+98,sneezing;cough;mucus_production;runny_nose;sore_throat;nasal_congestion;fatigue,Common Cold
+99,sensitivity_to_sound;throbbing_pain;mild_dizziness;fatigue;headache;sensitivity_to_light,Migraine
+100,mucus_production;sneezing;runny_nose;cough;nasal_congestion;sore_throat,Common Cold
+101,sensitivity_to_sound;throbbing_pain;headache;sensitivity_to_light;nausea;mild_dizziness;fever,Migraine
+102,fever;body_aches;fatigue,Influenza (Flu)
+103,fatigue;mucus_production;nasal_congestion;loss_of_smell;headache;facial_pressure,Sinusitis
+104,sneezing;runny_nose;itchy_eyes;watery_eyes,Seasonal Allergies
+105,throbbing_pain;mild_dizziness;headache;nausea;sensitivity_to_light;vomiting,Migraine
+106,sensitivity_to_light;nausea;throbbing_pain;sensitivity_to_sound;fatigue;neck_stiffness;headache,Migraine
+107,sneezing;mild_wheezing;diarrhea;watery_eyes;nasal_congestion;itchy_eyes;runny_nose,Seasonal Allergies
+108,headache;neck_stiffness,Tension Headache
+109,itchy_eyes;runny_nose;fatigue;watery_eyes,Seasonal Allergies
+110,nasal_congestion;headache;runny_nose;cough;sneezing;itchy_eyes;watery_eyes,Seasonal Allergies
+111,itchy_eyes;runny_nose;nasal_congestion;sneezing;fatigue,Seasonal Allergies
+112,runny_nose;nasal_congestion;itchy_eyes;watery_eyes,Seasonal Allergies
+113,neck_stiffness;mild_dizziness;fatigue;headache;chills,Tension Headache
+114,neck_stiffness;fatigue;sneezing;headache;mild_dizziness;cough,Tension Headache
+115,itchy_eyes;throbbing_pain;runny_nose;nasal_congestion,Seasonal Allergies
+116,loss_of_appetite;fatigue;facial_pressure;headache,Tension Headache
+117,runny_nose;neck_stiffness;headache;sensitivity_to_light,Tension Headache
+118,watery_eyes;mild_dizziness;sensitivity_to_light;nausea;headache;sensitivity_to_sound;throbbing_pain;chills,Migraine
+119,headache;mucus_production;fatigue;facial_pressure;loss_of_smell;nausea,Sinusitis
+120,mucus_production;sore_throat;cough;abdominal_cramps;fever;mild_wheezing;body_aches;fatigue;nausea,Acute Bronchitis
+121,throbbing_pain;sensitivity_to_light;headache,Migraine
+122,fever;headache;loss_of_smell;runny_nose;facial_pressure;fatigue,Sinusitis
+123,runny_nose;sneezing;cough;headache;throbbing_pain;sore_throat,Common Cold
+124,neck_stiffness;fever;loss_of_smell;headache;nasal_congestion;sore_throat;facial_pressure;sensitivity_to_light,Sinusitis
+125,facial_pressure;headache;nasal_congestion;mucus_production,Sinusitis
+126,cough;abdominal_cramps;diarrhea;fever;fatigue;nausea;loss_of_appetite;vomiting,Acute Gastroenteritis
+127,mucus_production;mild_wheezing;chills;diarrhea;sore_throat,Acute Bronchitis
+128,mucus_production;runny_nose;sore_throat;nasal_congestion;fatigue;cough;sneezing,Common Cold
+129,facial_pressure;watery_eyes;runny_nose;headache;itchy_eyes;mucus_production,Sinusitis
+130,nausea;diarrhea;abdominal_cramps;vomiting;loss_of_appetite,Acute Gastroenteritis
+131,mild_dizziness;sensitivity_to_sound;throbbing_pain;headache;nausea;sensitivity_to_light,Migraine
+132,headache;vomiting;throbbing_pain,Migraine
+133,loss_of_smell;nasal_congestion;headache;facial_pressure;mucus_production;runny_nose;fatigue,Sinusitis
+134,loss_of_appetite;diarrhea;abdominal_cramps;runny_nose;nausea;vomiting,Acute Gastroenteritis
+135,fever;runny_nose;mucus_production;loss_of_smell;neck_stiffness;fatigue;nasal_congestion;headache;sore_throat,Sinusitis
+136,runny_nose;fatigue;watery_eyes;itchy_eyes;nasal_congestion,Seasonal Allergies
+137,mucus_production;fever;nasal_congestion;watery_eyes;sneezing;cough;sore_throat;runny_nose,Common Cold
+138,nausea;chills;fever;abdominal_cramps;vomiting;loss_of_appetite,Acute Gastroenteritis
+139,mucus_production;cough;fatigue;itchy_eyes,Acute Bronchitis
+140,sneezing;loss_of_smell;itchy_eyes;watery_eyes;nasal_congestion;runny_nose,Seasonal Allergies
+141,fatigue;abdominal_cramps;diarrhea;fever;mild_dizziness;nausea;vomiting;loss_of_appetite;headache,Acute Gastroenteritis
+142,sensitivity_to_light;sensitivity_to_sound;throbbing_pain;nausea;mild_dizziness;headache,Migraine
+143,runny_nose;chills;body_aches;fatigue;fever;loss_of_appetite,Influenza (Flu)
+144,fatigue;diarrhea;nausea;loss_of_appetite;abdominal_cramps,Acute Gastroenteritis
+145,nasal_congestion;facial_pressure;headache;mucus_production;sore_throat;runny_nose;loss_of_smell,Sinusitis
+146,vomiting;throbbing_pain;headache;fatigue;mild_dizziness;sensitivity_to_light,Migraine
+147,fever;diarrhea;loss_of_appetite;nausea;vomiting,Acute Gastroenteritis
+148,sneezing;fatigue;sensitivity_to_sound;headache;neck_stiffness,Tension Headache
+149,chills;headache;cough;fatigue;fever;facial_pressure;loss_of_appetite;body_aches;sore_throat,Influenza (Flu)
+150,headache;throbbing_pain;sensitivity_to_light;nausea;fatigue;loss_of_smell,Migraine
+151,nausea;fatigue;mild_dizziness;chills;sneezing;diarrhea;vomiting,Acute Gastroenteritis
+152,loss_of_smell;mucus_production;abdominal_cramps;nasal_congestion;headache;cough,Sinusitis
+153,fatigue;headache;chills;neck_stiffness,Tension Headache
+154,neck_stiffness;mild_wheezing;sensitivity_to_sound,Tension Headache
+155,cough;throbbing_pain;sensitivity_to_light;sneezing;sensitivity_to_sound;headache;mild_dizziness,Migraine
+156,throbbing_pain;sensitivity_to_light;fatigue;headache,Migraine
+157,runny_nose;mucus_production;cough;headache;loss_of_smell;facial_pressure,Sinusitis
+158,nausea;headache;sensitivity_to_sound;throbbing_pain,Migraine
+159,nasal_congestion;loss_of_smell;sensitivity_to_sound;mucus_production;runny_nose;facial_pressure,Sinusitis
+160,sneezing;sore_throat;runny_nose;fatigue,Common Cold
+161,facial_pressure;mucus_production;runny_nose;nasal_congestion;fatigue;loss_of_smell,Sinusitis
+162,facial_pressure;runny_nose;mucus_production;fever;nasal_congestion;headache,Sinusitis
+163,throbbing_pain;nausea;headache;neck_stiffness,Migraine
+164,fatigue;abdominal_cramps;diarrhea;chills;nausea;headache;loss_of_appetite,Acute Gastroenteritis
+165,headache;abdominal_cramps;fatigue;neck_stiffness,Tension Headache
+166,sensitivity_to_sound;throbbing_pain;sensitivity_to_light;mild_dizziness;fatigue;nausea;headache;chills,Migraine
+167,loss_of_appetite;abdominal_cramps;fever;body_aches;chills;nausea;diarrhea,Acute Gastroenteritis
+168,sneezing;nasal_congestion;runny_nose;mucus_production;facial_pressure,Common Cold
+169,headache;fever;cough;body_aches;fatigue,Influenza (Flu)
+170,fever;body_aches;loss_of_appetite;chills;runny_nose;headache;fatigue;sore_throat,Influenza (Flu)
+171,fatigue;runny_nose;headache;chills;nausea;loss_of_appetite;abdominal_cramps,Acute Gastroenteritis
+172,fatigue;neck_stiffness;mild_dizziness;headache,Tension Headache
+173,neck_stiffness;fatigue;headache,Tension Headache
+174,cough;runny_nose;itchy_eyes;sneezing;fatigue;nasal_congestion;sensitivity_to_sound,Seasonal Allergies
+175,itchy_eyes;vomiting;sneezing;watery_eyes,Seasonal Allergies
+176,body_aches;fatigue;headache;chills;fever;loss_of_appetite;cough,Influenza (Flu)
+177,cough;fatigue;chills;mild_wheezing;mucus_production;fever,Acute Bronchitis
+178,watery_eyes;itchy_eyes;runny_nose;sneezing;nasal_congestion,Seasonal Allergies
+179,nasal_congestion;sneezing;fatigue;headache;cough,Common Cold
+180,sensitivity_to_sound;fatigue;facial_pressure;fever;headache;neck_stiffness,Tension Headache
+181,body_aches;sore_throat;chills;fever;fatigue;headache,Influenza (Flu)
+182,throbbing_pain;headache;sensitivity_to_sound;fatigue,Migraine
+183,mucus_production;cough,Acute Bronchitis
+184,fatigue;loss_of_smell;facial_pressure;nasal_congestion;mucus_production,Sinusitis
+185,nausea;throbbing_pain;fatigue;sensitivity_to_sound;sensitivity_to_light;headache;runny_nose;vomiting,Migraine
+186,itchy_eyes;runny_nose;nasal_congestion;sneezing;watery_eyes,Seasonal Allergies
+187,loss_of_smell;facial_pressure;sore_throat;mucus_production;abdominal_cramps;cough;nasal_congestion,Sinusitis
+188,chills;fatigue;diarrhea;loss_of_appetite;abdominal_cramps;mild_dizziness;nausea;vomiting,Acute Gastroenteritis
+189,fatigue;headache;mild_dizziness,Tension Headache
+190,sneezing;headache;cough;mucus_production,Common Cold
+191,sore_throat;nasal_congestion;runny_nose;cough;sneezing,Common Cold
+192,sensitivity_to_sound;headache;sensitivity_to_light;fatigue;neck_stiffness,Tension Headache
+193,sneezing;itchy_eyes;runny_nose;sore_throat;watery_eyes,Seasonal Allergies
+194,fatigue;vomiting;diarrhea;loss_of_appetite;nausea;headache,Acute Gastroenteritis
+195,sneezing;fatigue;watery_eyes;diarrhea,Seasonal Allergies
+196,sensitivity_to_sound;fatigue;runny_nose;mild_dizziness;sensitivity_to_light;headache,Migraine
+197,fever;nausea;fatigue;vomiting;throbbing_pain;diarrhea;abdominal_cramps,Acute Gastroenteritis
+198,cough;sore_throat;headache;watery_eyes;nasal_congestion;mild_wheezing;mucus_production,Common Cold
+199,sneezing;fatigue;cough;mucus_production;nasal_congestion;runny_nose,Common Cold
+200,mild_wheezing;mucus_production;body_aches;cough,Acute Bronchitis
+201,fever;runny_nose;watery_eyes;sneezing;itchy_eyes;fatigue;nasal_congestion,Seasonal Allergies
+202,chills;sneezing;sore_throat;fatigue;nasal_congestion;runny_nose;cough;facial_pressure;headache,Common Cold
+203,throbbing_pain;headache;sensitivity_to_sound;fatigue;sensitivity_to_light,Migraine
+204,itchy_eyes;watery_eyes;sneezing;nasal_congestion;runny_nose,Seasonal Allergies
+205,runny_nose;cough;itchy_eyes;watery_eyes;sneezing;nasal_congestion,Seasonal Allergies
+206,abdominal_cramps;vomiting;nausea;fever,Acute Gastroenteritis
+207,throbbing_pain;headache;nausea;sensitivity_to_light;vomiting;fatigue,Migraine
+208,fever;headache;loss_of_appetite;mild_dizziness;abdominal_cramps;vomiting;diarrhea;nausea,Acute Gastroenteritis
+209,sore_throat;nasal_congestion;fatigue;neck_stiffness;sneezing;runny_nose;cough,Common Cold
+210,headache;cough;nausea;sore_throat;sneezing;runny_nose;nasal_congestion,Common Cold
+211,nasal_congestion;runny_nose;sneezing;watery_eyes;itchy_eyes,Seasonal Allergies
+212,abdominal_cramps;nausea;fatigue;vomiting;loss_of_appetite;diarrhea,Acute Gastroenteritis
+213,fatigue;nasal_congestion;runny_nose;itchy_eyes;cough;watery_eyes;sore_throat,Seasonal Allergies
+214,cough;body_aches;headache;fever;loss_of_appetite;sore_throat;fatigue;chills,Influenza (Flu)
+215,headache;runny_nose;nasal_congestion;sore_throat;sneezing;cough,Common Cold
+216,mucus_production;sneezing;watery_eyes,Common Cold
+217,chills;fatigue;neck_stiffness;body_aches;headache;mild_dizziness,Tension Headache
+218,mucus_production;cough;runny_nose;fever;mild_wheezing;chills;headache,Acute Bronchitis
+219,headache;sensitivity_to_sound;neck_stiffness,Tension Headache
+220,loss_of_smell;headache;nasal_congestion;vomiting;facial_pressure;fever;runny_nose,Sinusitis
+221,mucus_production;body_aches;sore_throat;sneezing;runny_nose;cough;nasal_congestion;fatigue,Common Cold
+222,headache;chills;neck_stiffness,Tension Headache
+223,sore_throat;fever;cough;fatigue;body_aches,Influenza (Flu)
+224,fatigue;neck_stiffness;nasal_congestion;watery_eyes;runny_nose;cough;headache;sneezing;itchy_eyes,Seasonal Allergies
+225,neck_stiffness;diarrhea;headache,Tension Headache
+226,nasal_congestion;mucus_production;runny_nose;facial_pressure;loss_of_smell,Sinusitis
+227,nausea;throbbing_pain;headache;sensitivity_to_light;sensitivity_to_sound;fatigue;mild_wheezing,Migraine
+228,fatigue;vomiting;diarrhea;nausea;abdominal_cramps;fever;loss_of_appetite,Acute Gastroenteritis
+229,fatigue;cough;nasal_congestion;sore_throat;mucus_production;mild_wheezing,Acute Bronchitis
+230,runny_nose;fever;fatigue;nasal_congestion;sensitivity_to_light;sneezing;loss_of_smell;sore_throat,Common Cold
+231,runny_nose;headache;cough;sore_throat;sneezing,Common Cold
+232,sore_throat;sneezing;nasal_congestion;runny_nose,Common Cold
+233,nausea;fever;fatigue;vomiting;abdominal_cramps;diarrhea;loss_of_appetite,Acute Gastroenteritis
+234,itchy_eyes;sneezing;runny_nose,Seasonal Allergies
+235,nausea;sore_throat;headache;sensitivity_to_light;mild_wheezing,Migraine
+236,throbbing_pain;headache,Migraine
+237,sensitivity_to_sound;headache;nausea;sensitivity_to_light,Migraine
+238,fatigue;nausea;abdominal_cramps;diarrhea;mild_dizziness;fever;vomiting;headache,Acute Gastroenteritis
+239,cough;runny_nose;nasal_congestion;mucus_production;sore_throat;sneezing;sensitivity_to_light,Common Cold
+240,runny_nose;sneezing;watery_eyes;fatigue;itchy_eyes,Seasonal Allergies
+241,sore_throat;neck_stiffness;sneezing;cough;itchy_eyes;runny_nose;watery_eyes,Seasonal Allergies
+242,fever;runny_nose;headache;sore_throat;nasal_congestion;fatigue,Common Cold
+243,sore_throat;nasal_congestion;mucus_production;runny_nose;cough,Common Cold
+244,sensitivity_to_sound;throbbing_pain;sensitivity_to_light;headache;fatigue;nausea,Migraine
+245,sneezing;nasal_congestion;cough;watery_eyes;itchy_eyes,Seasonal Allergies
+246,cough;mucus_production;mild_wheezing,Acute Bronchitis
+247,cough;mucus_production,Acute Bronchitis
+248,cough;fever;fatigue;body_aches;runny_nose;chills,Influenza (Flu)
+249,diarrhea;nausea;vomiting;fever;abdominal_cramps,Acute Gastroenteritis
+250,chills;sneezing;nasal_congestion;sore_throat;headache;mucus_production;cough;runny_nose;fever,Common Cold
+251,runny_nose;sore_throat;itchy_eyes;sneezing;watery_eyes;cough;nasal_congestion,Seasonal Allergies
+252,facial_pressure;nasal_congestion;loss_of_smell;mucus_production,Sinusitis
+253,headache;nausea;sensitivity_to_sound;vomiting;mild_dizziness;sensitivity_to_light;throbbing_pain,Migraine
+254,cough;itchy_eyes;watery_eyes;sore_throat;runny_nose;nasal_congestion;sneezing,Seasonal Allergies
+255,mucus_production;loss_of_smell;nasal_congestion;facial_pressure;fever,Sinusitis
+256,chills;headache;throbbing_pain;abdominal_cramps;body_aches;mucus_production;cough;fever;loss_of_smell,Influenza (Flu)
+257,neck_stiffness;loss_of_smell;fatigue;nasal_congestion;facial_pressure;headache;cough;mucus_production;sore_throat,Sinusitis
+258,headache;body_aches;chills;loss_of_appetite;fatigue;sore_throat;cough,Influenza (Flu)
+259,headache;sensitivity_to_sound;loss_of_appetite;neck_stiffness,Tension Headache
+260,headache;neck_stiffness;fatigue,Tension Headache
+261,nausea;cough;fatigue;mucus_production;mild_wheezing,Acute Bronchitis
+262,fatigue;runny_nose;cough;headache;fever;loss_of_appetite;chills;sneezing,Influenza (Flu)
+263,fever;fatigue;neck_stiffness;mucus_production;loss_of_appetite;cough;sore_throat;mild_wheezing,Acute Bronchitis
+264,sneezing;vomiting;runny_nose;sore_throat;watery_eyes;itchy_eyes;nasal_congestion,Seasonal Allergies
+265,mucus_production;runny_nose;facial_pressure;loss_of_smell;headache;cough;nasal_congestion,Sinusitis
+266,fatigue;mild_dizziness;fever;chills;loss_of_appetite;abdominal_cramps;diarrhea;headache;vomiting;nausea,Acute Gastroenteritis
+267,headache;runny_nose;nasal_congestion;fatigue;mucus_production;facial_pressure,Sinusitis
+268,nasal_congestion;itchy_eyes;runny_nose;sneezing;fatigue;watery_eyes,Seasonal Allergies
+269,fatigue;vomiting;loss_of_appetite,Acute Gastroenteritis
+270,sore_throat;runny_nose;fatigue;facial_pressure;loss_of_smell,Sinusitis
+271,sore_throat;sensitivity_to_sound;mild_wheezing;runny_nose,Seasonal Allergies
+272,fatigue;sore_throat;runny_nose;watery_eyes;loss_of_appetite;sneezing;mucus_production,Common Cold
+273,chills;sore_throat;body_aches;fever;cough;fatigue;headache,Influenza (Flu)
+274,sensitivity_to_light;headache;sensitivity_to_sound;throbbing_pain;nausea,Migraine
+275,neck_stiffness;body_aches;sore_throat;headache,Tension Headache
+276,neck_stiffness;headache;facial_pressure;fatigue,Tension Headache
+277,diarrhea;vomiting;neck_stiffness;fatigue;mild_dizziness;nausea;abdominal_cramps,Acute Gastroenteritis
+278,mucus_production;chills;mild_wheezing;nasal_congestion;cough,Acute Bronchitis
+279,sensitivity_to_light;mild_dizziness;throbbing_pain;headache;sensitivity_to_sound;nausea,Migraine
+280,cough;mild_wheezing;body_aches,Acute Bronchitis
+281,sensitivity_to_light;fatigue;headache;throbbing_pain;sensitivity_to_sound,Migraine
+282,nasal_congestion;loss_of_smell;mucus_production;cough;facial_pressure;runny_nose;itchy_eyes;headache,Sinusitis
+283,loss_of_smell;fatigue;headache;neck_stiffness;loss_of_appetite,Tension Headache
+284,nausea;headache;throbbing_pain;sensitivity_to_light,Migraine
+285,cough;nasal_congestion;mucus_production,Acute Bronchitis
+286,abdominal_cramps;neck_stiffness;headache;loss_of_appetite,Tension Headache
+287,loss_of_appetite;nausea;vomiting;diarrhea;fever;abdominal_cramps;fatigue,Acute Gastroenteritis
+288,mucus_production;cough;mild_wheezing;sore_throat,Acute Bronchitis
+289,sore_throat;cough;loss_of_appetite;fever;headache;body_aches,Influenza (Flu)
+290,abdominal_cramps;cough;watery_eyes;fatigue;sneezing;itchy_eyes;headache,Seasonal Allergies
+291,nausea;headache;neck_stiffness,Tension Headache
+292,chills;fever;cough;body_aches;runny_nose;fatigue,Influenza (Flu)
+293,nasal_congestion;watery_eyes;sore_throat;facial_pressure;sneezing;runny_nose,Common Cold
+294,watery_eyes;chills;cough;fatigue;body_aches;fever;loss_of_appetite,Influenza (Flu)
+295,body_aches;watery_eyes;sore_throat;runny_nose;itchy_eyes;headache;abdominal_cramps;sneezing,Seasonal Allergies
+296,cough;fever;sore_throat;mucus_production;mild_wheezing,Acute Bronchitis
+297,nasal_congestion;fatigue;watery_eyes;itchy_eyes;runny_nose,Seasonal Allergies
+298,chills;fatigue;nausea;vomiting;mild_dizziness;diarrhea;loss_of_appetite,Acute Gastroenteritis
+299,runny_nose;fatigue;sore_throat;itchy_eyes;sneezing;watery_eyes,Seasonal Allergies
+300,fatigue;chills;facial_pressure;headache;body_aches;fever;runny_nose;sensitivity_to_light;cough;loss_of_appetite,Influenza (Flu)
+301,mild_dizziness;neck_stiffness;throbbing_pain;nausea;headache;sensitivity_to_sound;fatigue,Migraine
+302,mild_dizziness;neck_stiffness;nausea;throbbing_pain;headache,Migraine
+303,neck_stiffness;vomiting;diarrhea;mild_dizziness;loss_of_appetite;nausea;abdominal_cramps,Acute Gastroenteritis
+304,cough;nasal_congestion;runny_nose;fatigue,Common Cold
+305,mucus_production;nasal_congestion;fatigue;cough;mild_wheezing;sore_throat,Acute Bronchitis
+306,sensitivity_to_light;headache;sensitivity_to_sound;nausea;throbbing_pain,Migraine
+307,sneezing;watery_eyes;mild_dizziness;runny_nose;itchy_eyes,Seasonal Allergies
+308,neck_stiffness;sensitivity_to_light;fatigue,Tension Headache
+309,abdominal_cramps;vomiting;nausea;loss_of_appetite;diarrhea;chills,Acute Gastroenteritis
+310,mild_dizziness;diarrhea;runny_nose;nausea;loss_of_appetite;vomiting;mild_wheezing,Acute Gastroenteritis
+311,cough;headache;body_aches;loss_of_appetite;abdominal_cramps;sore_throat;chills;fever;fatigue,Influenza (Flu)
+312,headache;fatigue;loss_of_appetite;fever;chills;cough;body_aches,Influenza (Flu)
+313,mild_wheezing;cough;mucus_production,Acute Bronchitis
+314,mucus_production;body_aches;cough,Acute Bronchitis
+315,facial_pressure;chills;headache;nasal_congestion;loss_of_smell;mucus_production,Sinusitis
+316,nasal_congestion;headache;runny_nose;fever;sore_throat;mucus_production,Common Cold
+317,facial_pressure;fatigue;cough;headache;nasal_congestion;loss_of_smell;mucus_production,Sinusitis
+318,sore_throat;body_aches;nausea;fatigue;headache;sensitivity_to_light;loss_of_appetite;cough;fever,Influenza (Flu)
+319,watery_eyes;nausea;runny_nose;sore_throat;sneezing;itchy_eyes,Seasonal Allergies
+320,fever;runny_nose;fatigue;facial_pressure;loss_of_smell;headache;nasal_congestion,Sinusitis
+321,nasal_congestion;runny_nose;mucus_production;sore_throat;fever;sneezing,Common Cold
+322,sensitivity_to_light;sneezing;fatigue;watery_eyes;loss_of_appetite;itchy_eyes,Seasonal Allergies
+323,chills;watery_eyes;loss_of_appetite;runny_nose;body_aches;fatigue;cough;sore_throat;fever,Influenza (Flu)
+324,sneezing;runny_nose;itchy_eyes;headache;watery_eyes,Seasonal Allergies
+325,abdominal_cramps;loss_of_appetite;diarrhea;nausea;vomiting,Acute Gastroenteritis
+326,chills;fatigue;fever;loss_of_appetite;cough;headache;body_aches,Influenza (Flu)
+327,mild_wheezing;facial_pressure;chills;cough;fatigue;mucus_production,Acute Bronchitis
+328,runny_nose;headache;loss_of_appetite;fatigue;fever;cough;body_aches,Influenza (Flu)
+329,diarrhea;chills;cough;body_aches;fever;sore_throat,Influenza (Flu)
+330,fatigue;nausea;sore_throat;sneezing;cough,Common Cold
+331,facial_pressure;sneezing;fatigue;mucus_production;nasal_congestion,Sinusitis
+332,cough;chills;body_aches;loss_of_appetite;runny_nose;headache;fatigue;fever,Influenza (Flu)
+333,runny_nose;nasal_congestion;watery_eyes;sneezing,Seasonal Allergies
+334,loss_of_appetite;headache;fever;sensitivity_to_light;fatigue;neck_stiffness,Tension Headache
+335,body_aches;chills;headache;sore_throat;cough;fatigue;fever,Influenza (Flu)
+336,fever;cough;sore_throat;sneezing;mucus_production;throbbing_pain;nasal_congestion;runny_nose;facial_pressure;headache,Sinusitis
+337,fatigue;body_aches;chills;cough;fever;headache,Influenza (Flu)
+338,cough;loss_of_appetite;fever;chills;runny_nose;fatigue;body_aches,Influenza (Flu)
+339,headache;sore_throat;runny_nose;watery_eyes;neck_stiffness;sneezing,Common Cold
+340,cough;loss_of_smell;sore_throat;mucus_production;facial_pressure;nasal_congestion,Sinusitis
+341,abdominal_cramps;diarrhea;nausea,Acute Gastroenteritis
+342,sore_throat;mild_wheezing;headache;nasal_congestion;fatigue;mucus_production;sneezing;runny_nose,Common Cold
+343,headache;neck_stiffness;fever;sensitivity_to_light,Tension Headache
+344,fatigue;neck_stiffness;sensitivity_to_light;headache;sensitivity_to_sound;mild_dizziness,Tension Headache
+345,loss_of_smell;cough;fever;loss_of_appetite;body_aches;chills;fatigue,Influenza (Flu)
+346,fever;headache;loss_of_appetite;runny_nose;body_aches;chills;cough,Influenza (Flu)
+347,mild_wheezing;nasal_congestion;chills;mucus_production;cough,Acute Bronchitis
+348,cough;loss_of_appetite;body_aches;fatigue;chills,Influenza (Flu)
+349,loss_of_appetite;sore_throat;fever;cough;chills;fatigue;body_aches,Influenza (Flu)
+350,vomiting;headache;loss_of_appetite;nausea;abdominal_cramps;diarrhea,Acute Gastroenteritis
+351,fever;mucus_production;cough;sore_throat;fatigue;mild_wheezing,Acute Bronchitis
+352,chills;body_aches;fever;fatigue;cough,Influenza (Flu)
+353,fatigue;mucus_production;headache;sore_throat;facial_pressure;runny_nose;loss_of_smell;nasal_congestion,Sinusitis
+354,nausea;vomiting;abdominal_cramps,Acute Gastroenteritis
+355,fatigue;chills;diarrhea;sore_throat;fever;headache,Influenza (Flu)
+356,runny_nose;sneezing;cough;loss_of_smell;fatigue;mucus_production,Common Cold
+357,sensitivity_to_light;throbbing_pain;runny_nose;nausea;mild_wheezing;sensitivity_to_sound,Migraine
+358,mild_dizziness;fatigue;runny_nose;watery_eyes;sneezing;cough;sore_throat,Common Cold
+359,chills;cough;sore_throat;mucus_production;mild_wheezing,Acute Bronchitis
+360,fever;nasal_congestion;sneezing;mucus_production;cough;watery_eyes;fatigue;headache;runny_nose,Common Cold
+361,fatigue;loss_of_appetite;abdominal_cramps;nausea;vomiting,Acute Gastroenteritis
+362,headache;sensitivity_to_sound;fatigue;neck_stiffness;nausea;mild_dizziness;throbbing_pain,Migraine
+363,nausea;headache;neck_stiffness;throbbing_pain;sensitivity_to_light,Migraine
+364,runny_nose;sore_throat;fatigue;sneezing;mucus_production;nasal_congestion,Common Cold
+365,mild_wheezing;mucus_production;cough;fatigue;throbbing_pain,Acute Bronchitis
+366,fever;chills;cough;fatigue;watery_eyes;abdominal_cramps;sneezing;mild_wheezing,Acute Bronchitis
+367,headache;neck_stiffness;chills,Tension Headache
+368,neck_stiffness;loss_of_smell;abdominal_cramps;facial_pressure;mucus_production,Sinusitis
+369,watery_eyes;nasal_congestion;itchy_eyes;sneezing;headache;runny_nose,Seasonal Allergies
+370,sore_throat;sneezing;cough;runny_nose;fatigue,Common Cold
+371,mucus_production;fever;runny_nose;cough;facial_pressure;loss_of_smell;abdominal_cramps;nasal_congestion,Sinusitis
+372,cough;fatigue;mucus_production;nasal_congestion;facial_pressure;loss_of_appetite;loss_of_smell,Sinusitis
+373,headache;mild_dizziness;neck_stiffness;loss_of_appetite,Tension Headache
+374,cough;sneezing;itchy_eyes;fatigue,Seasonal Allergies
+375,throbbing_pain;sensitivity_to_sound;headache;sensitivity_to_light;nausea,Migraine
+376,sensitivity_to_sound;neck_stiffness;headache,Tension Headache
+377,mucus_production;nausea;loss_of_appetite;diarrhea;abdominal_cramps;fatigue,Acute Gastroenteritis
+378,fever;loss_of_appetite;chills;abdominal_cramps;diarrhea;vomiting;sensitivity_to_light;nausea,Acute Gastroenteritis
+379,mucus_production;sneezing;sore_throat;cough;headache,Common Cold
+380,headache;neck_stiffness,Tension Headache
+381,throbbing_pain;body_aches;headache;nausea;facial_pressure;sensitivity_to_sound;fever;sensitivity_to_light,Migraine
+382,chills;nausea;abdominal_cramps;vomiting;diarrhea,Acute Gastroenteritis
+383,diarrhea;abdominal_cramps;loss_of_appetite,Acute Gastroenteritis
+384,nasal_congestion;sore_throat;runny_nose;sneezing,Common Cold
+385,nasal_congestion;cough;sore_throat;fatigue;runny_nose;sneezing,Common Cold
+386,diarrhea;nausea;abdominal_cramps;loss_of_appetite;chills;headache;vomiting;fatigue,Acute Gastroenteritis
+387,sneezing;watery_eyes,Seasonal Allergies
+388,sneezing;watery_eyes;itchy_eyes,Seasonal Allergies
+389,diarrhea;loss_of_appetite;vomiting;fatigue;mild_dizziness;headache;chills;nausea,Acute Gastroenteritis
+390,itchy_eyes;body_aches;fatigue;sneezing;nasal_congestion;neck_stiffness;watery_eyes,Seasonal Allergies
+391,facial_pressure;runny_nose;nasal_congestion;loss_of_smell,Sinusitis
+392,runny_nose;itchy_eyes;watery_eyes;sneezing;nasal_congestion,Seasonal Allergies
+393,cough;headache;runny_nose;sneezing;sore_throat;mucus_production,Common Cold
+394,headache;runny_nose;sore_throat;cough;loss_of_appetite;body_aches;fatigue,Influenza (Flu)
+395,loss_of_appetite;abdominal_cramps;chills;diarrhea;vomiting;nausea;fatigue,Acute Gastroenteritis
+396,mucus_production;headache;nausea;loss_of_appetite;abdominal_cramps;diarrhea;vomiting;sensitivity_to_light,Acute Gastroenteritis
+397,vomiting;sensitivity_to_light;headache;throbbing_pain;sensitivity_to_sound;mild_dizziness,Migraine
+398,body_aches;loss_of_appetite;headache;chills;sore_throat;fatigue;runny_nose;fever,Influenza (Flu)
+399,fatigue;mild_wheezing;sensitivity_to_sound;sensitivity_to_light;headache;throbbing_pain,Migraine
+400,neck_stiffness;loss_of_appetite;headache,Tension Headache
+401,nasal_congestion;chills;itchy_eyes;fatigue;facial_pressure;runny_nose;loss_of_smell,Sinusitis
+402,nausea;chills;headache;throbbing_pain;sensitivity_to_light;sensitivity_to_sound,Migraine
+403,sneezing;mild_dizziness;cough;throbbing_pain;neck_stiffness;nausea;headache,Migraine
+404,sensitivity_to_light;throbbing_pain;sensitivity_to_sound;headache;nasal_congestion,Migraine
+405,neck_stiffness;cough;fever;headache;chills;fatigue;body_aches,Influenza (Flu)
+406,mild_wheezing;headache;body_aches;neck_stiffness,Tension Headache
+407,sore_throat;sensitivity_to_sound;neck_stiffness;headache,Tension Headache
+408,facial_pressure;nasal_congestion;sneezing;headache;loss_of_smell,Sinusitis
+409,facial_pressure;cough;loss_of_smell;headache;mucus_production,Sinusitis
+410,loss_of_smell;fever;nasal_congestion;facial_pressure;runny_nose;sore_throat;mucus_production,Sinusitis
+411,cough;chills;runny_nose;fever;body_aches,Influenza (Flu)
+412,cough;sensitivity_to_light;sneezing;body_aches;headache;watery_eyes,Seasonal Allergies
+413,fatigue;sore_throat;mucus_production;fever;mild_wheezing,Acute Bronchitis
+414,runny_nose;headache;fatigue;nasal_congestion;fever;facial_pressure,Sinusitis
+415,diarrhea;loss_of_appetite;nausea;cough;vomiting;abdominal_cramps,Acute Gastroenteritis
+416,abdominal_cramps;chills;fatigue;loss_of_appetite;vomiting;nausea,Acute Gastroenteritis
+417,mucus_production;sneezing;runny_nose;fatigue,Common Cold
+418,nasal_congestion;headache;sneezing;fatigue;runny_nose,Common Cold
+419,sensitivity_to_light;sensitivity_to_sound;fatigue;headache;nausea;throbbing_pain;mild_dizziness;itchy_eyes,Migraine
+420,sensitivity_to_light;headache;fatigue;mild_dizziness;sensitivity_to_sound;neck_stiffness;watery_eyes;nausea;throbbing_pain,Migraine
+421,fever;abdominal_cramps;nausea;chills;fatigue;diarrhea,Acute Gastroenteritis
+422,runny_nose;sneezing;fatigue;mild_dizziness;sore_throat,Common Cold
+423,runny_nose;nasal_congestion;fatigue;cough;sneezing;itchy_eyes;sensitivity_to_sound,Common Cold
+424,diarrhea;abdominal_cramps;chills;loss_of_appetite;mucus_production;nausea;fatigue,Acute Gastroenteritis
+425,chills;diarrhea;nausea;mild_dizziness;vomiting;loss_of_appetite;abdominal_cramps,Acute Gastroenteritis
+426,vomiting;diarrhea;abdominal_cramps;nausea;loss_of_appetite,Acute Gastroenteritis
+427,runny_nose;sneezing;nasal_congestion;fatigue;mucus_production,Common Cold
+428,mild_dizziness;fatigue;sensitivity_to_sound;sore_throat;sensitivity_to_light;throbbing_pain;loss_of_appetite;headache,Migraine
+429,watery_eyes;body_aches;sneezing;fatigue;runny_nose;mucus_production,Common Cold
+430,nasal_congestion;watery_eyes;runny_nose;itchy_eyes;sneezing;sensitivity_to_sound,Seasonal Allergies
+431,cough;facial_pressure;loss_of_smell;runny_nose;mucus_production;fever,Sinusitis
+432,throbbing_pain;fatigue;loss_of_smell;sore_throat;facial_pressure;nasal_congestion;cough,Sinusitis
+433,nasal_congestion;mucus_production;loss_of_smell,Sinusitis
+434,mild_wheezing;headache;throbbing_pain;sensitivity_to_light;nausea,Migraine
+435,nausea;mild_dizziness;vomiting;headache,Migraine
+436,neck_stiffness;headache;throbbing_pain;runny_nose;sensitivity_to_light,Migraine
+437,runny_nose;headache;sneezing;nasal_congestion;cough;fatigue,Common Cold
+438,nasal_congestion;runny_nose;sneezing,Common Cold
+439,mild_dizziness;abdominal_cramps;nausea;vomiting;diarrhea;headache;fatigue;fever,Acute Gastroenteritis
+440,headache;sensitivity_to_light;fatigue;throbbing_pain;nausea;itchy_eyes;sensitivity_to_sound,Migraine
+441,nasal_congestion;sore_throat;cough;fatigue;sneezing;runny_nose,Common Cold
+442,sore_throat;nasal_congestion;sneezing;mucus_production;fatigue;cough;runny_nose;watery_eyes,Common Cold
+443,cough;sneezing;runny_nose;sore_throat;watery_eyes;nasal_congestion;itchy_eyes,Seasonal Allergies
+444,fatigue;fever;body_aches;chills;cough;loss_of_appetite,Influenza (Flu)
+445,sensitivity_to_sound;sensitivity_to_light;headache,Migraine
+446,cough;sore_throat;nasal_congestion;mild_wheezing,Acute Bronchitis
+447,throbbing_pain;neck_stiffness;sensitivity_to_light;sensitivity_to_sound;nausea;headache,Migraine
+448,sore_throat;cough;watery_eyes;mild_wheezing;nasal_congestion;mucus_production;fatigue,Acute Bronchitis
+449,sore_throat;nasal_congestion;runny_nose;cough;headache;mild_dizziness;fatigue;mucus_production,Common Cold
+450,mild_wheezing;mild_dizziness;vomiting;loss_of_appetite,Acute Gastroenteritis
+451,fatigue;body_aches;nausea;fever;cough;chills,Influenza (Flu)
+452,vomiting;loss_of_appetite;diarrhea;abdominal_cramps;fever;nausea,Acute Gastroenteritis
+453,abdominal_cramps;fatigue;diarrhea;loss_of_appetite,Acute Gastroenteritis
+454,facial_pressure;mild_dizziness;headache,Tension Headache
+455,nasal_congestion;loss_of_smell;facial_pressure;sensitivity_to_light;runny_nose,Sinusitis
+456,sneezing;fatigue;sensitivity_to_light;neck_stiffness,Tension Headache
+457,body_aches;fever;vomiting;mild_wheezing;cough;fatigue;chills;sensitivity_to_sound;headache,Influenza (Flu)
+458,diarrhea;loss_of_appetite;nausea;throbbing_pain;cough;vomiting,Acute Gastroenteritis
+459,chills;cough;mild_wheezing;sore_throat,Acute Bronchitis
+460,mild_wheezing;neck_stiffness;mucus_production;cough;fever;headache,Acute Bronchitis
+461,mucus_production;mild_wheezing;cough,Acute Bronchitis
+462,abdominal_cramps;itchy_eyes;loss_of_appetite;nausea;headache;vomiting;chills;mild_dizziness;diarrhea,Acute Gastroenteritis
+463,runny_nose;itchy_eyes;nasal_congestion;sneezing;watery_eyes;fatigue,Seasonal Allergies
+464,sensitivity_to_light;throbbing_pain;sensitivity_to_sound;mild_dizziness;headache;sneezing;abdominal_cramps;nausea,Migraine
+465,runny_nose;sneezing;watery_eyes;itchy_eyes;nasal_congestion,Seasonal Allergies
+466,fever;sensitivity_to_sound;neck_stiffness;nausea;throbbing_pain,Migraine
+467,sneezing;runny_nose,Common Cold
+468,mucus_production;sore_throat;watery_eyes;runny_nose;nasal_congestion;fatigue;sneezing,Common Cold
+469,diarrhea;sensitivity_to_light;nausea;abdominal_cramps;loss_of_appetite;vomiting,Acute Gastroenteritis
+470,cough;nausea;itchy_eyes;watery_eyes;sore_throat;runny_nose,Seasonal Allergies
+471,cough;mucus_production;mild_wheezing;abdominal_cramps,Acute Bronchitis
+472,mild_dizziness;fatigue;sore_throat;mucus_production;mild_wheezing;cough;fever,Acute Bronchitis
+473,neck_stiffness;headache;mild_dizziness;sensitivity_to_sound;fatigue,Tension Headache
+474,nausea;sensitivity_to_light;fatigue;throbbing_pain;headache;sensitivity_to_sound,Migraine
+475,abdominal_cramps;headache;vomiting;nausea;loss_of_appetite;diarrhea;mild_dizziness;fatigue;mild_wheezing,Acute Gastroenteritis
+476,body_aches;cough;fatigue;chills;loss_of_appetite;fever;headache;nausea,Influenza (Flu)
+477,headache;chills;fever;cough;body_aches;fatigue;runny_nose;loss_of_appetite;sore_throat,Influenza (Flu)
+478,watery_eyes;runny_nose;sneezing;sensitivity_to_sound;nasal_congestion,Seasonal Allergies
+479,headache;neck_stiffness;mild_dizziness,Tension Headache
+480,itchy_eyes;sneezing;runny_nose;nasal_congestion,Seasonal Allergies
+481,diarrhea;mucus_production;chills;cough;fatigue;mild_wheezing,Acute Bronchitis
+482,runny_nose;mucus_production;nasal_congestion;cough;sneezing;fatigue;sore_throat,Common Cold
+483,watery_eyes;nasal_congestion;runny_nose;itchy_eyes;sneezing,Seasonal Allergies
+484,sneezing;runny_nose;mucus_production;body_aches;throbbing_pain,Common Cold
+485,runny_nose;neck_stiffness;loss_of_smell;itchy_eyes;sneezing;nasal_congestion;watery_eyes;nausea,Seasonal Allergies
+486,headache;chills;fever;body_aches;neck_stiffness;loss_of_appetite;sore_throat,Influenza (Flu)
+487,headache;neck_stiffness;sensitivity_to_light,Tension Headache
+488,mucus_production;fatigue;cough;sore_throat;body_aches;itchy_eyes;mild_wheezing;neck_stiffness;nasal_congestion,Acute Bronchitis
+489,nasal_congestion;facial_pressure;fever;vomiting;loss_of_smell;runny_nose;mucus_production;headache,Sinusitis
+490,headache;mucus_production;facial_pressure;sensitivity_to_sound;fatigue;runny_nose;sore_throat;fever,Sinusitis
+491,watery_eyes;sneezing;itchy_eyes;nasal_congestion,Seasonal Allergies
+492,vomiting;headache;diarrhea;fatigue;abdominal_cramps;nausea,Acute Gastroenteritis
+493,throbbing_pain;headache;nausea;sensitivity_to_sound,Migraine
+494,sore_throat;cough;fatigue;sensitivity_to_light;body_aches;mucus_production;fever;chills;mild_wheezing;runny_nose,Acute Bronchitis
+495,mucus_production;cough;sensitivity_to_sound;mild_wheezing;fatigue;body_aches;loss_of_appetite,Acute Bronchitis
+496,headache;loss_of_appetite;fatigue;body_aches;cough;chills;fever;sore_throat,Influenza (Flu)
+497,headache;throbbing_pain;neck_stiffness,Tension Headache
+498,nausea;abdominal_cramps;vomiting;diarrhea;loss_of_appetite,Acute Gastroenteritis
+499,sore_throat;cough;fever;chills;fatigue;body_aches,Influenza (Flu)
+500,sneezing;runny_nose,Common Cold
+501,neck_stiffness;headache,Tension Headache
+502,throbbing_pain;headache;nausea;sensitivity_to_sound;fatigue;sensitivity_to_light,Migraine
+503,runny_nose;sneezing;sore_throat;headache,Common Cold
+504,sensitivity_to_light;mild_dizziness;nausea;throbbing_pain;nasal_congestion;fatigue;body_aches;headache,Migraine
+505,mild_wheezing;body_aches;nasal_congestion;mucus_production;fatigue;cough,Acute Bronchitis
+506,itchy_eyes;nasal_congestion;body_aches;sneezing;cough;vomiting,Seasonal Allergies
+507,fatigue;body_aches;cough;loss_of_appetite;fever;headache,Influenza (Flu)
+508,facial_pressure;runny_nose;neck_stiffness;mucus_production;headache;nasal_congestion,Sinusitis
+509,cough;mild_wheezing;body_aches;fatigue;mucus_production,Acute Bronchitis
+510,nasal_congestion;loss_of_appetite;abdominal_cramps;diarrhea;nausea;vomiting,Acute Gastroenteritis
+511,fatigue;sore_throat;neck_stiffness;headache,Tension Headache
+512,headache;chills;body_aches;fatigue;runny_nose;fever;cough,Influenza (Flu)
+513,sneezing;cough;nasal_congestion;runny_nose,Common Cold
+514,mild_wheezing;headache;runny_nose;loss_of_smell;facial_pressure;nasal_congestion,Sinusitis
+515,nausea;fatigue;abdominal_cramps;diarrhea;chills;vomiting;loss_of_appetite,Acute Gastroenteritis
+516,body_aches;headache;runny_nose;loss_of_appetite;cough;fever;fatigue;chills,Influenza (Flu)
+517,itchy_eyes;nasal_congestion;fatigue;sneezing;watery_eyes;headache;runny_nose,Seasonal Allergies
+518,headache;body_aches;loss_of_appetite;fatigue;cough;chills,Influenza (Flu)
+519,headache;sensitivity_to_sound;nausea,Migraine
+520,sore_throat;nasal_congestion;cough;fatigue;mucus_production;headache;watery_eyes;sneezing,Common Cold
+521,fatigue;chills;abdominal_cramps;mucus_production;cough;mild_wheezing,Acute Bronchitis
+522,neck_stiffness;sensitivity_to_sound;sensitivity_to_light;headache;throbbing_pain;vomiting;nausea,Migraine
+523,sensitivity_to_sound;mild_dizziness;throbbing_pain;fatigue,Migraine
+524,cough;nasal_congestion;runny_nose;facial_pressure;fatigue;headache;nausea,Sinusitis
+525,nausea;body_aches;chills;fever;cough;sore_throat;headache,Influenza (Flu)
+526,loss_of_appetite;nasal_congestion;cough;sneezing;sore_throat;runny_nose,Common Cold
+527,abdominal_cramps;fever;vomiting;nausea;mucus_production;diarrhea;loss_of_appetite,Acute Gastroenteritis
+528,fever;mild_wheezing;sore_throat;body_aches;nasal_congestion;itchy_eyes;fatigue;mucus_production;cough,Acute Bronchitis
+529,sneezing;nasal_congestion;runny_nose,Common Cold
+530,mild_wheezing;fatigue;mucus_production;nausea;cough,Acute Bronchitis
+531,mucus_production;cough;headache;loss_of_smell;nasal_congestion;facial_pressure;runny_nose,Sinusitis
+532,nausea;loss_of_appetite;body_aches;abdominal_cramps;diarrhea,Acute Gastroenteritis
+533,nasal_congestion;runny_nose;cough;watery_eyes;sneezing;itchy_eyes,Seasonal Allergies
+534,mild_dizziness;cough;mucus_production;sore_throat,Common Cold
+535,watery_eyes;nasal_congestion;fatigue;sneezing;itchy_eyes;runny_nose,Seasonal Allergies
+536,fever;chills;cough;fatigue;headache,Influenza (Flu)
+537,runny_nose;nasal_congestion;sore_throat;facial_pressure;cough;headache,Sinusitis
+538,fatigue;body_aches;mild_wheezing;fever;mucus_production;cough,Acute Bronchitis
+539,neck_stiffness;fatigue;loss_of_appetite;headache,Tension Headache
+540,watery_eyes;sneezing;nasal_congestion;fatigue;runny_nose;itchy_eyes,Seasonal Allergies
+541,mild_dizziness;throbbing_pain;loss_of_appetite;vomiting;nausea;diarrhea,Acute Gastroenteritis
+542,sore_throat;facial_pressure;headache;runny_nose;loss_of_smell;nasal_congestion;mucus_production;fatigue,Sinusitis
+543,runny_nose;itchy_eyes;loss_of_appetite;sneezing;nasal_congestion;diarrhea;watery_eyes,Seasonal Allergies
+544,runny_nose;watery_eyes;itchy_eyes;sneezing,Seasonal Allergies
+545,facial_pressure;nasal_congestion;loss_of_smell;cough;mucus_production,Sinusitis
+546,nausea;headache;body_aches;fatigue;fever;runny_nose;chills,Influenza (Flu)
+547,fever;headache;body_aches;chills,Influenza (Flu)
+548,body_aches;fatigue;mucus_production;mild_wheezing;cough;throbbing_pain,Acute Bronchitis
+549,mucus_production;sore_throat;runny_nose;nasal_congestion;headache,Common Cold
+550,nasal_congestion;itchy_eyes;sneezing;runny_nose;watery_eyes,Seasonal Allergies
+551,nasal_congestion;neck_stiffness;headache;mucus_production;facial_pressure;loss_of_smell,Sinusitis
+552,fatigue;runny_nose;headache;cough;fever;nausea;chills;body_aches,Influenza (Flu)
+553,fatigue;mild_dizziness;abdominal_cramps;fever;chills;nausea;loss_of_appetite;diarrhea,Acute Gastroenteritis
+554,diarrhea;abdominal_cramps;fever;loss_of_appetite;vomiting;nausea,Acute Gastroenteritis
+555,neck_stiffness;throbbing_pain;vomiting;sensitivity_to_sound;sensitivity_to_light;headache;fever;nausea,Migraine
+556,sneezing;itchy_eyes;watery_eyes;mild_wheezing;cough;nasal_congestion;runny_nose,Seasonal Allergies
+557,runny_nose;cough;sneezing;nasal_congestion,Common Cold
+558,body_aches;mild_wheezing;cough;mucus_production,Acute Bronchitis
+559,cough;sensitivity_to_light;fatigue;sore_throat;mild_wheezing,Acute Bronchitis
+560,mucus_production;nasal_congestion;fatigue;cough,Acute Bronchitis
+561,mild_dizziness;fever;abdominal_cramps;loss_of_appetite;fatigue;diarrhea,Acute Gastroenteritis
+562,vomiting;sensitivity_to_sound;headache;sensitivity_to_light;facial_pressure,Migraine
+563,sensitivity_to_light;loss_of_appetite;sensitivity_to_sound;throbbing_pain;cough;headache,Migraine
+564,nasal_congestion;sneezing;runny_nose;fatigue;mucus_production,Common Cold
+565,runny_nose;fever;fatigue;body_aches;headache,Influenza (Flu)
+566,itchy_eyes;sneezing;cough;watery_eyes;fatigue;runny_nose,Seasonal Allergies
+567,sore_throat;nasal_congestion;headache;mucus_production;cough,Acute Bronchitis
+568,sore_throat;mucus_production;sensitivity_to_sound;fatigue;cough;mild_wheezing,Acute Bronchitis
+569,fatigue;mucus_production;fever;nasal_congestion,Acute Bronchitis
+570,cough;body_aches;fatigue;mucus_production;mild_wheezing,Acute Bronchitis
+571,chills;body_aches;headache;fever;cough;loss_of_appetite;neck_stiffness,Influenza (Flu)
+572,cough;watery_eyes;runny_nose;sneezing;nasal_congestion;itchy_eyes,Seasonal Allergies
+573,mucus_production;mild_wheezing;fatigue;sore_throat;cough,Acute Bronchitis
+574,nausea;throbbing_pain;itchy_eyes;neck_stiffness;fatigue;sensitivity_to_light;sensitivity_to_sound,Migraine
+575,facial_pressure;mild_dizziness;diarrhea;headache,Tension Headache
+576,mucus_production;sore_throat;neck_stiffness;runny_nose;nasal_congestion;sneezing;cough,Common Cold
+577,fever;cough;diarrhea;body_aches;sore_throat;fatigue;chills,Influenza (Flu)
+578,sore_throat;runny_nose;watery_eyes;nasal_congestion;throbbing_pain;sneezing,Seasonal Allergies
+579,fatigue;cough;runny_nose;nasal_congestion;sneezing,Seasonal Allergies
+580,neck_stiffness;headache;fatigue,Tension Headache
+581,headache;loss_of_smell;nasal_congestion;facial_pressure,Sinusitis
+582,chills;body_aches;cough;loss_of_appetite;fatigue;fever;nausea,Influenza (Flu)
+583,sneezing;sore_throat;runny_nose;fatigue;mucus_production;cough;nasal_congestion,Common Cold
+584,sensitivity_to_light;sensitivity_to_sound;headache;throbbing_pain;fatigue;nausea,Migraine
+585,loss_of_appetite;fever;fatigue;body_aches;cough;sore_throat,Influenza (Flu)
+586,itchy_eyes;fatigue;nasal_congestion;runny_nose;sneezing,Seasonal Allergies
+587,facial_pressure;mucus_production;headache;nasal_congestion;loss_of_smell;body_aches,Sinusitis
+588,runny_nose;headache;mild_dizziness;loss_of_appetite;neck_stiffness,Tension Headache
+589,neck_stiffness;headache;loss_of_appetite,Tension Headache
+590,neck_stiffness;chills;body_aches;headache,Tension Headache
+591,headache;fatigue;sneezing,Tension Headache
+592,throbbing_pain;nausea;headache;mild_dizziness;mild_wheezing;sensitivity_to_light,Migraine
+593,headache;cough;nasal_congestion;facial_pressure;fatigue;runny_nose,Sinusitis
+594,sneezing;sore_throat;throbbing_pain;watery_eyes;abdominal_cramps;runny_nose;loss_of_smell,Common Cold
+595,fatigue;loss_of_smell;mucus_production;headache;facial_pressure;nasal_congestion,Sinusitis
+596,body_aches;cough;fever;nausea;headache;fatigue,Influenza (Flu)
+597,abdominal_cramps;headache;neck_stiffness;nasal_congestion;loss_of_appetite;fatigue,Tension Headache
+598,chills;sore_throat;fever;body_aches;cough;headache;watery_eyes;loss_of_appetite,Influenza (Flu)
+599,nasal_congestion;watery_eyes;runny_nose;mucus_production;fatigue;sneezing,Common Cold
+600,mild_dizziness;headache;throbbing_pain;body_aches;sensitivity_to_light,Migraine
+601,fever;runny_nose;nasal_congestion,Common Cold
+602,facial_pressure;abdominal_cramps;nasal_congestion;headache;loss_of_smell,Sinusitis
+603,loss_of_smell;nasal_congestion;facial_pressure;watery_eyes;mucus_production,Sinusitis
+604,throbbing_pain;sensitivity_to_light;nausea;headache,Migraine
+605,mild_dizziness;neck_stiffness;headache;watery_eyes,Tension Headache
+606,fatigue;sensitivity_to_sound;headache;nausea;throbbing_pain;sensitivity_to_light,Migraine
+607,runny_nose;watery_eyes;itchy_eyes;nasal_congestion;sneezing,Seasonal Allergies
+608,headache;neck_stiffness,Tension Headache
+609,fever;cough;fatigue;loss_of_appetite;sore_throat;runny_nose;body_aches;chills,Influenza (Flu)
+610,sneezing;sore_throat;throbbing_pain;runny_nose;loss_of_smell;fatigue,Common Cold
+611,cough;sensitivity_to_light;mild_wheezing;sore_throat;fatigue;mucus_production,Acute Bronchitis
+612,loss_of_appetite;nausea;chills;cough;fever;diarrhea,Acute Gastroenteritis
+613,fatigue;cough;facial_pressure;headache;mucus_production;chills;nasal_congestion,Sinusitis
+614,diarrhea;nausea;vomiting,Acute Gastroenteritis
+615,chills;fatigue;headache;body_aches;cough;loss_of_appetite,Influenza (Flu)
+616,fever;nasal_congestion;runny_nose;cough;mucus_production,Common Cold
+617,fatigue;runny_nose;mucus_production;loss_of_smell;headache;cough;facial_pressure,Sinusitis
+618,loss_of_appetite;loss_of_smell;abdominal_cramps;fatigue;nausea;vomiting;diarrhea,Acute Gastroenteritis
+619,abdominal_cramps;vomiting;neck_stiffness;nausea;diarrhea,Acute Gastroenteritis
+620,fatigue;cough;loss_of_smell;mucus_production;runny_nose;nasal_congestion;facial_pressure,Sinusitis
+621,mucus_production;headache;loss_of_smell;facial_pressure;sore_throat;runny_nose,Sinusitis
+622,headache;neck_stiffness;sensitivity_to_light,Tension Headache
+623,sore_throat;loss_of_appetite;fever;body_aches;headache;chills;fatigue,Influenza (Flu)
+624,runny_nose;loss_of_smell;headache;nasal_congestion;fatigue;facial_pressure,Sinusitis
+625,mild_wheezing;sore_throat;cough;mucus_production;body_aches;fatigue,Acute Bronchitis
+626,sensitivity_to_light;vomiting;throbbing_pain;neck_stiffness;sensitivity_to_sound;headache;nausea,Migraine
+627,runny_nose;sore_throat;loss_of_smell;nasal_congestion;cough;facial_pressure;fatigue,Sinusitis
+628,sore_throat;cough;chills;mucus_production;fatigue;mild_wheezing,Acute Bronchitis
+629,headache;vomiting;sensitivity_to_sound;sensitivity_to_light;chills;fatigue;throbbing_pain,Migraine
+630,throbbing_pain;cough;runny_nose;nasal_congestion;facial_pressure;loss_of_smell;headache,Sinusitis
+631,chills;loss_of_appetite;cough;body_aches;fever;runny_nose;fatigue;headache,Influenza (Flu)
+632,sensitivity_to_sound;sensitivity_to_light;headache;fatigue;neck_stiffness,Tension Headache
+633,body_aches;cough;headache;nausea;fatigue;fever;sore_throat;chills;loss_of_appetite,Influenza (Flu)
+634,fatigue;headache;neck_stiffness;fever,Tension Headache
+635,neck_stiffness;headache,Tension Headache
+636,mild_wheezing;fever;chills;mucus_production;cough,Acute Bronchitis
+637,cough;runny_nose;sneezing;nasal_congestion;sore_throat;mucus_production,Common Cold
+638,fatigue;cough;chills;throbbing_pain;runny_nose;body_aches;headache;fever,Influenza (Flu)
+639,neck_stiffness;mild_dizziness;sensitivity_to_sound;headache;fatigue;sensitivity_to_light,Tension Headache
+640,sore_throat;sneezing;runny_nose;nasal_congestion;cough,Common Cold
+641,diarrhea;chills;nausea;loss_of_appetite;sore_throat;mild_dizziness;vomiting;abdominal_cramps;fatigue,Acute Gastroenteritis
+642,diarrhea;loss_of_appetite;fatigue;abdominal_cramps;headache;nausea;vomiting,Acute Gastroenteritis
+643,headache;neck_stiffness,Tension Headache
+644,headache;sensitivity_to_light;throbbing_pain;nausea;sensitivity_to_sound;mucus_production,Migraine
+645,fatigue;runny_nose;headache;loss_of_smell;facial_pressure;nasal_congestion,Sinusitis
+646,sneezing;fatigue;cough;runny_nose;sore_throat;throbbing_pain,Common Cold
+647,runny_nose;sneezing;mucus_production;headache;sore_throat,Common Cold
+648,chills;body_aches;sore_throat;fatigue;headache;cough;loss_of_appetite,Influenza (Flu)
+649,nausea;loss_of_appetite;diarrhea;abdominal_cramps,Acute Gastroenteritis
+650,loss_of_smell;loss_of_appetite;vomiting;runny_nose;cough;fatigue;facial_pressure;headache,Sinusitis
+651,mild_wheezing;loss_of_appetite;body_aches;sneezing;fatigue;fever;cough;headache,Influenza (Flu)
+652,mucus_production;mild_wheezing;nasal_congestion;fever;cough;chills;sore_throat,Acute Bronchitis
+653,fever;mucus_production;headache;nasal_congestion;loss_of_smell;runny_nose;facial_pressure,Sinusitis
+654,runny_nose;fever;sneezing;nasal_congestion;cough;mucus_production,Common Cold
+655,mild_wheezing;nasal_congestion;cough;fatigue;mucus_production;sore_throat,Acute Bronchitis
+656,fatigue;cough;sore_throat;nasal_congestion;headache;runny_nose;sneezing;itchy_eyes,Common Cold
+657,nausea;vomiting;abdominal_cramps;mild_dizziness;diarrhea,Acute Gastroenteritis
+658,neck_stiffness;headache;watery_eyes,Tension Headache
+659,watery_eyes;runny_nose;itchy_eyes;nasal_congestion;sneezing,Seasonal Allergies
+660,sneezing;nasal_congestion;watery_eyes;runny_nose;itchy_eyes;sore_throat,Seasonal Allergies
+661,mucus_production;fatigue;neck_stiffness;headache,Tension Headache
+662,sensitivity_to_light;headache;facial_pressure;loss_of_appetite;sensitivity_to_sound;throbbing_pain,Migraine
+663,neck_stiffness;headache,Tension Headache
+664,sensitivity_to_light;headache;neck_stiffness;fatigue,Tension Headache
+665,neck_stiffness;sensitivity_to_sound,Tension Headache
+666,watery_eyes;itchy_eyes,Seasonal Allergies
+667,headache;neck_stiffness;fatigue,Tension Headache
+668,headache;sneezing;watery_eyes;itchy_eyes;runny_nose;nasal_congestion,Seasonal Allergies
+669,diarrhea;vomiting;fatigue;abdominal_cramps;nausea;chills,Acute Gastroenteritis
+670,headache;chills;body_aches;fatigue;cough;loss_of_appetite;mild_wheezing,Influenza (Flu)
+671,sneezing;nasal_congestion;cough;sore_throat;fatigue;mild_wheezing,Acute Bronchitis
+672,headache;mild_dizziness;neck_stiffness;cough,Tension Headache
+673,mucus_production;facial_pressure;nasal_congestion;loss_of_smell;runny_nose,Sinusitis
+674,throbbing_pain;nausea;sensitivity_to_light;headache,Migraine
+675,fatigue;fever;mucus_production;mild_wheezing;cough,Acute Bronchitis
+676,headache;fatigue;nausea;sensitivity_to_light;itchy_eyes,Migraine
+677,headache;chills;body_aches;fever,Influenza (Flu)
+678,loss_of_appetite;headache;chills;fatigue;fever;body_aches;watery_eyes,Influenza (Flu)
+679,fatigue;fever;cough;mild_wheezing;mucus_production;sore_throat,Acute Bronchitis
+680,cough;mucus_production;facial_pressure;headache;loss_of_smell;nasal_congestion,Sinusitis
+681,headache;neck_stiffness;fatigue,Tension Headache
+682,facial_pressure;fatigue;headache;mild_dizziness,Tension Headache
+683,sneezing;cough;nasal_congestion;diarrhea;loss_of_smell;runny_nose;watery_eyes;itchy_eyes,Seasonal Allergies
+684,abdominal_cramps;nausea;mild_dizziness;loss_of_appetite;diarrhea;vomiting;fatigue,Acute Gastroenteritis
+685,headache;fatigue;sore_throat;fever;watery_eyes;itchy_eyes;nasal_congestion;sneezing,Seasonal Allergies
+686,chills;nausea;fatigue;headache;sore_throat;runny_nose;body_aches;fever,Influenza (Flu)
+687,headache;body_aches;fatigue;nausea;cough;fever,Influenza (Flu)
+688,mild_wheezing;sore_throat;mucus_production,Acute Bronchitis
+689,loss_of_appetite;neck_stiffness;headache;fatigue;abdominal_cramps,Tension Headache
+690,diarrhea;body_aches;cough;chills;nasal_congestion;fatigue;fever,Influenza (Flu)
+691,loss_of_smell;facial_pressure;mucus_production;neck_stiffness;fatigue;nasal_congestion,Sinusitis
+692,fatigue;fever;chills;body_aches,Influenza (Flu)
+693,fatigue;fever;sensitivity_to_light;headache,Tension Headache
+694,itchy_eyes;runny_nose;watery_eyes;sneezing,Seasonal Allergies
+695,watery_eyes;sneezing;sore_throat;cough;runny_nose;itchy_eyes,Seasonal Allergies
+696,chills;vomiting;loss_of_appetite;abdominal_cramps;nausea,Acute Gastroenteritis
+697,loss_of_appetite;fever;body_aches,Influenza (Flu)
+698,fatigue;cough;chills;nausea;fever;body_aches,Influenza (Flu)
+699,body_aches;chills;headache;fever;fatigue;loss_of_appetite,Influenza (Flu)
+700,abdominal_cramps;mild_wheezing;vomiting;mild_dizziness;diarrhea;nausea;loss_of_appetite;fatigue,Acute Gastroenteritis
+701,runny_nose;nasal_congestion;watery_eyes;sneezing,Seasonal Allergies
+702,vomiting;abdominal_cramps;nausea;diarrhea;fatigue;loss_of_appetite,Acute Gastroenteritis
+703,cough;nasal_congestion;mucus_production;sore_throat,Acute Bronchitis
+704,mild_wheezing;cough;mucus_production;nasal_congestion;fatigue,Acute Bronchitis
+705,sore_throat;nasal_congestion;loss_of_smell;facial_pressure;runny_nose,Sinusitis
+706,fatigue;headache;chills;body_aches;runny_nose;fever,Influenza (Flu)
+707,headache;neck_stiffness;fatigue,Tension Headache
+708,loss_of_appetite;diarrhea;vomiting;nausea;fatigue,Acute Gastroenteritis
+709,fatigue;cough;mucus_production;mild_wheezing,Acute Bronchitis
+710,sore_throat;cough;fatigue;mucus_production,Acute Bronchitis
+711,neck_stiffness;facial_pressure;headache;nasal_congestion;itchy_eyes;mucus_production,Sinusitis
+712,sore_throat;facial_pressure;chills;sneezing;body_aches;fever;headache,Influenza (Flu)
+713,fever;fatigue;headache,Tension Headache
+714,loss_of_smell;nasal_congestion;body_aches;runny_nose;facial_pressure;headache;mucus_production,Sinusitis
+715,loss_of_smell;headache;nasal_congestion;mucus_production;cough;fatigue;facial_pressure,Sinusitis
+716,runny_nose;loss_of_smell;facial_pressure;nasal_congestion;headache;mucus_production;throbbing_pain,Sinusitis
+717,loss_of_smell;runny_nose;mucus_production;nasal_congestion;facial_pressure,Sinusitis
+718,headache;neck_stiffness;fatigue;throbbing_pain,Tension Headache
+719,mucus_production;mild_wheezing;fatigue;vomiting;cough,Acute Bronchitis
+720,mucus_production;fatigue;cough;body_aches;chills,Acute Bronchitis
+721,fever;vomiting;loss_of_appetite;abdominal_cramps;nausea;diarrhea,Acute Gastroenteritis
+722,fatigue;headache;nasal_congestion;facial_pressure;sneezing;loss_of_smell,Sinusitis
+723,throbbing_pain;headache;vomiting;sensitivity_to_light;fever,Migraine
+724,watery_eyes;runny_nose;itchy_eyes;sneezing;nasal_congestion,Seasonal Allergies
+725,mucus_production;nasal_congestion;sore_throat;fever;mild_wheezing;cough,Acute Bronchitis
+726,loss_of_appetite;abdominal_cramps;vomiting;nausea,Acute Gastroenteritis
+727,sensitivity_to_sound;mild_dizziness;nausea;sensitivity_to_light;throbbing_pain;headache,Migraine
+728,runny_nose;fever;cough;mucus_production;sore_throat;sneezing;fatigue,Common Cold
+729,sensitivity_to_sound;fatigue;headache;neck_stiffness,Tension Headache
+730,chills;cough;fatigue;body_aches;headache;fever,Influenza (Flu)
+731,mucus_production;mild_wheezing;sore_throat;cough,Acute Bronchitis
+732,headache;neck_stiffness,Tension Headache
+733,loss_of_appetite;neck_stiffness;mild_dizziness;fatigue;headache,Tension Headache
+734,vomiting;diarrhea;nausea;loss_of_appetite;abdominal_cramps,Acute Gastroenteritis
+735,loss_of_smell;nasal_congestion;facial_pressure;headache,Sinusitis
+736,mild_wheezing;cough;vomiting;mucus_production;body_aches;fatigue,Acute Bronchitis
+737,body_aches;cough;sore_throat;fatigue;chills;headache;sneezing,Influenza (Flu)
+738,mild_wheezing;cough;mucus_production,Acute Bronchitis
+739,cough;neck_stiffness;mild_dizziness;facial_pressure;fatigue;watery_eyes,Tension Headache
+740,sneezing;itchy_eyes;runny_nose;chills;sore_throat;nasal_congestion,Seasonal Allergies
+741,itchy_eyes;facial_pressure;headache;neck_stiffness,Tension Headache
+742,diarrhea;vomiting;nausea,Acute Gastroenteritis
+743,facial_pressure;runny_nose;fatigue;headache;nasal_congestion;loss_of_smell,Sinusitis
+744,neck_stiffness;headache,Tension Headache
+745,itchy_eyes;sneezing;watery_eyes;nasal_congestion;runny_nose;cough;vomiting;sore_throat,Seasonal Allergies
+746,itchy_eyes;fatigue;watery_eyes;sneezing;nasal_congestion;runny_nose;sore_throat,Seasonal Allergies
+747,nasal_congestion;mucus_production;body_aches;cough;chills,Acute Bronchitis
+748,neck_stiffness;mild_dizziness;headache;fatigue;runny_nose,Tension Headache
+749,headache;neck_stiffness;sensitivity_to_sound;abdominal_cramps;mild_dizziness;facial_pressure;loss_of_appetite,Tension Headache
+750,watery_eyes;runny_nose;sneezing,Seasonal Allergies
+751,mild_dizziness;nausea;vomiting;fever;fatigue;diarrhea;loss_of_appetite,Acute Gastroenteritis
+752,vomiting;fatigue;nausea;diarrhea;loss_of_appetite,Acute Gastroenteritis
+753,headache;chills;body_aches;sore_throat;fever,Influenza (Flu)
+754,facial_pressure;chills;cough;watery_eyes;headache;nasal_congestion;fatigue;loss_of_smell,Sinusitis
+755,mucus_production;cough;nasal_congestion;sneezing;fatigue;watery_eyes,Acute Bronchitis
+756,fever;diarrhea;nausea;vomiting;mild_dizziness;abdominal_cramps;fatigue,Acute Gastroenteritis
+757,loss_of_appetite;itchy_eyes;watery_eyes;cough,Seasonal Allergies
+758,sneezing;nausea;sensitivity_to_light;sensitivity_to_sound;headache;throbbing_pain;fatigue;watery_eyes,Migraine
+759,headache;fatigue;neck_stiffness,Tension Headache
+760,facial_pressure;loss_of_smell;nasal_congestion;mucus_production,Sinusitis
+761,nasal_congestion;mucus_production;loss_of_smell;headache;facial_pressure,Sinusitis
+762,sneezing;runny_nose;nasal_congestion;loss_of_smell;fatigue;facial_pressure,Sinusitis
+763,headache;itchy_eyes;facial_pressure;chills,Tension Headache
+764,mucus_production;cough;mild_wheezing;fatigue,Acute Bronchitis
+765,neck_stiffness;headache,Tension Headache
+766,mild_wheezing;mucus_production;sore_throat;cough;throbbing_pain,Acute Bronchitis
+767,sensitivity_to_sound;sneezing;sensitivity_to_light;throbbing_pain;headache,Migraine
+768,runny_nose;cough;nasal_congestion;fatigue;sore_throat;mucus_production;loss_of_smell;facial_pressure,Sinusitis
+769,throbbing_pain;mild_dizziness;runny_nose;sensitivity_to_light;nausea;headache;sensitivity_to_sound,Migraine
+770,mucus_production;nasal_congestion;sneezing;sore_throat;runny_nose,Common Cold
+771,runny_nose;diarrhea;watery_eyes;itchy_eyes;nasal_congestion;sneezing,Seasonal Allergies
+772,fatigue;sensitivity_to_sound;headache;neck_stiffness,Tension Headache
+773,loss_of_appetite;sore_throat;chills;body_aches;diarrhea;fever;cough;fatigue,Influenza (Flu)
+774,sensitivity_to_light;loss_of_smell;mild_dizziness;headache;vomiting;sensitivity_to_sound;throbbing_pain;nausea;neck_stiffness,Migraine
+775,sore_throat;cough;sneezing;nasal_congestion;fatigue,Common Cold
+776,vomiting;headache;throbbing_pain;chills;mild_dizziness;sensitivity_to_sound,Migraine
+777,headache;runny_nose;fever;fatigue;loss_of_appetite;abdominal_cramps;cough;body_aches;chills,Influenza (Flu)
+778,mild_dizziness;neck_stiffness;headache,Tension Headache
+779,fever;sore_throat;headache;facial_pressure;fatigue;nasal_congestion;mucus_production,Sinusitis
+780,runny_nose;facial_pressure;fatigue;loss_of_smell;nasal_congestion,Sinusitis
+781,loss_of_smell;vomiting;fatigue;headache;runny_nose,Sinusitis
+782,nasal_congestion;runny_nose;mucus_production;sore_throat;headache;loss_of_smell;facial_pressure,Sinusitis
+783,sore_throat;body_aches;cough;mucus_production;sneezing,Acute Bronchitis
+784,mucus_production;sore_throat;sneezing;runny_nose;cough,Common Cold
+785,mild_dizziness;nausea;throbbing_pain;sensitivity_to_sound,Migraine
+786,sneezing;fatigue;nasal_congestion;watery_eyes;itchy_eyes,Seasonal Allergies
+787,sneezing;fever;mucus_production;mild_wheezing;cough,Acute Bronchitis
+788,nausea;headache;sensitivity_to_sound;sensitivity_to_light;neck_stiffness;throbbing_pain,Migraine
+789,headache;mucus_production;neck_stiffness,Tension Headache
+790,loss_of_appetite;vomiting;fatigue;nausea;chills;abdominal_cramps,Acute Gastroenteritis
+791,throbbing_pain;nausea;headache;mild_dizziness;neck_stiffness,Migraine
+792,nasal_congestion;mucus_production;runny_nose;sore_throat;loss_of_smell;fever;facial_pressure;headache,Sinusitis
+793,chills;body_aches;headache;loss_of_appetite;nausea;sore_throat;loss_of_smell,Influenza (Flu)
+794,abdominal_cramps;mild_dizziness;diarrhea;nausea;fever;vomiting;fatigue,Acute Gastroenteritis
+795,nasal_congestion;mucus_production;sore_throat,Acute Bronchitis
+796,fever;headache;nausea;diarrhea;fatigue;chills;abdominal_cramps;vomiting,Acute Gastroenteritis
+797,sore_throat;mucus_production;cough,Acute Bronchitis
+798,mucus_production;fatigue;cough;mild_wheezing,Acute Bronchitis
+799,fever;cough;loss_of_appetite;chills;fatigue;headache,Influenza (Flu)
+800,runny_nose;diarrhea;sore_throat;nasal_congestion;watery_eyes;fatigue;sneezing,Common Cold
+801,mucus_production;mild_wheezing;sore_throat;cough;diarrhea;itchy_eyes,Acute Bronchitis
+802,mild_dizziness;headache;neck_stiffness;loss_of_appetite;itchy_eyes;fatigue;fever,Tension Headache
+803,cough;mucus_production;headache;runny_nose;sneezing;fever;fatigue;loss_of_smell,Sinusitis
+804,headache;fatigue;neck_stiffness,Tension Headache
+805,cough;nasal_congestion;runny_nose;fatigue;mucus_production,Acute Bronchitis
+806,facial_pressure;nausea;throbbing_pain;headache,Migraine
+807,fatigue;chills;sore_throat;cough;mucus_production,Acute Bronchitis
+808,loss_of_smell;abdominal_cramps;headache;mild_dizziness;sensitivity_to_light;neck_stiffness,Tension Headache
+809,runny_nose;fatigue;cough;sore_throat;headache;sneezing,Common Cold
+810,mucus_production;itchy_eyes;mild_wheezing;cough,Acute Bronchitis
+811,fever;cough;mild_wheezing;fatigue;mucus_production,Acute Bronchitis
+812,throbbing_pain;headache;mild_dizziness;sensitivity_to_sound;nausea;sensitivity_to_light,Migraine
+813,nausea;vomiting;chills;headache;loss_of_smell;diarrhea;fever;abdominal_cramps;fatigue,Acute Gastroenteritis
+814,throbbing_pain;sensitivity_to_light;mild_dizziness,Migraine
+815,sneezing;fatigue;mucus_production;nasal_congestion;sore_throat;headache;runny_nose,Common Cold
+816,sneezing;cough;runny_nose,Common Cold
+817,chills;body_aches;nasal_congestion;fever;mucus_production;cough;mild_wheezing;fatigue;sore_throat,Acute Bronchitis
+818,headache;fever;sore_throat;watery_eyes;body_aches;fatigue;runny_nose,Influenza (Flu)
+819,body_aches;fatigue;chills;headache;sore_throat;cough,Influenza (Flu)
+820,headache;sore_throat;nasal_congestion;nausea;runny_nose;mucus_production;sneezing,Common Cold
+821,mucus_production;headache;sore_throat;nasal_congestion;facial_pressure;abdominal_cramps;runny_nose,Sinusitis
+822,sneezing;sensitivity_to_sound;runny_nose;fatigue;chills;nausea;fever;headache;body_aches;throbbing_pain;loss_of_appetite,Influenza (Flu)
+823,sensitivity_to_sound;vomiting;headache;sensitivity_to_light;itchy_eyes,Migraine
+824,cough;sore_throat;fever,Acute Bronchitis
+825,diarrhea;chills;loss_of_appetite;nausea,Acute Gastroenteritis
+826,watery_eyes;sneezing;nasal_congestion;runny_nose;fatigue,Seasonal Allergies
+827,mild_dizziness;vomiting;loss_of_appetite;abdominal_cramps;diarrhea,Acute Gastroenteritis
+828,fatigue;abdominal_cramps;headache;mucus_production;facial_pressure;neck_stiffness,Tension Headache
+829,loss_of_appetite;fever;abdominal_cramps;diarrhea;vomiting;nausea,Acute Gastroenteritis
+830,mild_dizziness;abdominal_cramps;neck_stiffness;sensitivity_to_light;throbbing_pain;sensitivity_to_sound;headache,Migraine
+831,sensitivity_to_light;headache;sensitivity_to_sound;nausea;throbbing_pain,Migraine
+832,fatigue;fever;cough;runny_nose;chills;sore_throat;body_aches,Influenza (Flu)
+833,nasal_congestion;runny_nose;sneezing;mucus_production;cough,Common Cold
+834,vomiting;abdominal_cramps;mild_dizziness;fatigue;sneezing;nausea;loss_of_appetite,Acute Gastroenteritis
+835,watery_eyes;neck_stiffness;headache,Tension Headache
+836,chills;fatigue;body_aches;fever,Influenza (Flu)
+837,fatigue;cough;sore_throat;nasal_congestion;facial_pressure;runny_nose,Sinusitis
+838,throbbing_pain;headache,Migraine
+839,fever;cough;fatigue;mucus_production,Acute Bronchitis
+840,nasal_congestion;runny_nose;sore_throat,Common Cold
+841,mucus_production;mild_wheezing;runny_nose;fatigue;cough,Acute Bronchitis
+842,nausea;sneezing;sore_throat;runny_nose;watery_eyes,Common Cold
+843,mucus_production;headache;fever;abdominal_cramps;body_aches;fatigue;sore_throat;sneezing,Influenza (Flu)
+844,runny_nose;headache;sneezing;sore_throat;cough;fever;nasal_congestion;fatigue,Common Cold
+845,headache;abdominal_cramps;facial_pressure;throbbing_pain;nausea;fatigue,Migraine
+846,fatigue;vomiting;diarrhea;nasal_congestion;abdominal_cramps,Acute Gastroenteritis
+847,cough;fever;body_aches;sore_throat;fatigue;headache;throbbing_pain,Influenza (Flu)
+848,mild_wheezing;sensitivity_to_light;cough;mucus_production;fatigue,Acute Bronchitis
+849,fever;loss_of_appetite;fatigue;cough;headache;chills;sore_throat;body_aches,Influenza (Flu)
+850,cough;nasal_congestion;fatigue;mucus_production;chills;fever;mild_wheezing,Acute Bronchitis
+851,fatigue;mucus_production;runny_nose;sneezing;sore_throat;watery_eyes;nasal_congestion,Common Cold
+852,watery_eyes;itchy_eyes;chills;sneezing;headache;nasal_congestion;runny_nose;cough,Seasonal Allergies
+853,fatigue;mucus_production;neck_stiffness;mild_wheezing;cough,Acute Bronchitis
+854,sensitivity_to_sound;facial_pressure;neck_stiffness;headache,Tension Headache
+855,mucus_production;fatigue;chills;loss_of_smell;sore_throat;cough;mild_wheezing,Acute Bronchitis
+856,nasal_congestion;sneezing;itchy_eyes;runny_nose;watery_eyes,Seasonal Allergies
+857,sensitivity_to_sound;headache;mild_wheezing;neck_stiffness;fatigue;loss_of_appetite;sneezing,Tension Headache
+858,runny_nose;itchy_eyes;nasal_congestion;watery_eyes;sore_throat;sneezing;fatigue,Seasonal Allergies
+859,fatigue;fever;cough;mild_wheezing,Acute Bronchitis
+860,diarrhea;nausea;vomiting;loss_of_appetite;headache;fatigue,Acute Gastroenteritis
+861,fatigue;abdominal_cramps;vomiting;cough;headache;loss_of_appetite;diarrhea;nausea;sneezing,Acute Gastroenteritis
+862,mucus_production;vomiting;nasal_congestion;headache;loss_of_smell;cough;facial_pressure,Sinusitis
+863,cough;nasal_congestion;facial_pressure;chills,Acute Bronchitis
+864,loss_of_smell;facial_pressure;fatigue;mucus_production;runny_nose,Sinusitis
+865,mild_wheezing;fatigue;itchy_eyes;runny_nose;sneezing;watery_eyes;nasal_congestion,Seasonal Allergies
+866,fatigue;runny_nose;cough;facial_pressure;chills;fever;headache,Influenza (Flu)
+867,chills;loss_of_appetite;cough;headache;fatigue;body_aches;fever,Influenza (Flu)
+868,vomiting;sensitivity_to_light;headache;throbbing_pain;nausea,Migraine
+869,fever;mucus_production;fatigue;cough;mild_wheezing,Acute Bronchitis
+870,loss_of_appetite;nausea;vomiting;fatigue;abdominal_cramps;diarrhea;cough,Acute Gastroenteritis
+871,neck_stiffness;headache,Tension Headache
+872,nausea;abdominal_cramps;vomiting;mild_dizziness;fatigue;diarrhea,Acute Gastroenteritis
+873,neck_stiffness;mucus_production;cough;fatigue,Acute Bronchitis
+874,body_aches;mucus_production;fatigue;cough,Acute Bronchitis
+875,nasal_congestion;sneezing;cough;sore_throat;mucus_production,Common Cold
+876,headache;throbbing_pain;fatigue;nausea;mild_dizziness;neck_stiffness,Migraine
+877,nausea;runny_nose;abdominal_cramps;fatigue;mild_dizziness;chills;fever,Acute Gastroenteritis
+878,fatigue;watery_eyes;sneezing;sore_throat;nasal_congestion;mild_wheezing;mucus_production,Common Cold
+879,loss_of_smell;headache;fatigue;mucus_production;runny_nose;facial_pressure,Sinusitis
+880,runny_nose;headache;nasal_congestion;fatigue;facial_pressure;fever;loss_of_smell;cough,Sinusitis
+881,sensitivity_to_sound;nausea;vomiting;fatigue;loss_of_smell;headache;throbbing_pain;sensitivity_to_light,Migraine
+882,runny_nose;sneezing;mucus_production;watery_eyes;sore_throat;headache;nasal_congestion,Common Cold
+883,chills;body_aches;loss_of_smell;fever;nausea;headache;fatigue,Influenza (Flu)
+884,runny_nose;sore_throat;mucus_production;abdominal_cramps;sneezing,Common Cold
+885,mild_wheezing;cough;mucus_production,Acute Bronchitis
+886,throbbing_pain;headache;sensitivity_to_sound;neck_stiffness;mucus_production;sensitivity_to_light,Migraine
+887,fatigue;body_aches;abdominal_cramps;loss_of_appetite;diarrhea;vomiting;nausea,Acute Gastroenteritis
+888,diarrhea;loss_of_appetite;abdominal_cramps;vomiting;nausea,Acute Gastroenteritis
+889,abdominal_cramps;mild_dizziness;loss_of_appetite;nausea;vomiting;fatigue,Acute Gastroenteritis
+890,runny_nose;cough;mucus_production;sneezing;sore_throat,Common Cold
+891,nasal_congestion;fever;watery_eyes;sore_throat;itchy_eyes;fatigue;sneezing,Seasonal Allergies
+892,headache;sensitivity_to_sound;sensitivity_to_light;neck_stiffness;nausea;throbbing_pain,Migraine
+893,itchy_eyes;nasal_congestion;nausea;sensitivity_to_light;sore_throat;sneezing;runny_nose;watery_eyes;throbbing_pain,Seasonal Allergies
+894,nasal_congestion;fatigue;mucus_production;cough,Acute Bronchitis
+895,watery_eyes;sore_throat;itchy_eyes;nasal_congestion;fatigue;sneezing;runny_nose,Seasonal Allergies
+896,nasal_congestion;sore_throat;cough;throbbing_pain,Common Cold
+897,fever;nasal_congestion;sneezing;cough;watery_eyes;itchy_eyes,Seasonal Allergies
+898,headache;neck_stiffness;mild_dizziness,Tension Headache
+899,fatigue;vomiting;mild_dizziness;nausea;fever;abdominal_cramps;chills;diarrhea,Acute Gastroenteritis
+900,itchy_eyes;watery_eyes;fever,Seasonal Allergies
+901,headache;sore_throat;body_aches;sneezing;fever;chills,Influenza (Flu)
+902,cough;loss_of_smell;nasal_congestion;headache;itchy_eyes;mucus_production;fever;facial_pressure,Sinusitis
+903,watery_eyes;mucus_production;loss_of_smell;nasal_congestion;runny_nose;facial_pressure;cough;fatigue,Sinusitis
+904,fatigue;vomiting;headache,Tension Headache
+905,nausea;mucus_production;chills;sore_throat;mild_wheezing;loss_of_appetite;cough,Acute Bronchitis
+906,diarrhea;sensitivity_to_sound;throbbing_pain;headache;sensitivity_to_light;nausea,Migraine
+907,nasal_congestion;mucus_production;fatigue;facial_pressure;cough,Sinusitis
+908,sensitivity_to_light;fatigue;headache,Migraine
+909,nasal_congestion;cough;mucus_production;fatigue;mild_wheezing;sore_throat,Acute Bronchitis
+910,sneezing;runny_nose;fatigue;itchy_eyes;watery_eyes,Seasonal Allergies
+911,neck_stiffness;sensitivity_to_sound;throbbing_pain;headache,Migraine
+912,nasal_congestion;facial_pressure;sneezing,Sinusitis
+913,sensitivity_to_light;fatigue;mild_dizziness;sensitivity_to_sound;throbbing_pain;nausea;headache;neck_stiffness,Migraine
+914,neck_stiffness;headache,Tension Headache
+915,fever;cough;chills;body_aches;fatigue,Influenza (Flu)
+916,mucus_production;fatigue;cough;body_aches,Acute Bronchitis
+917,neck_stiffness;headache;sensitivity_to_sound;fatigue,Tension Headache
+918,vomiting;loss_of_appetite;nausea;abdominal_cramps;fatigue,Acute Gastroenteritis
+919,sensitivity_to_light;cough;diarrhea;fatigue;neck_stiffness;headache,Tension Headache
+920,mild_dizziness;sensitivity_to_sound;throbbing_pain;sensitivity_to_light;neck_stiffness;fatigue;headache,Migraine
+921,sneezing;sore_throat;runny_nose;headache;mucus_production,Common Cold
+922,nausea;loss_of_appetite;vomiting;abdominal_cramps;diarrhea,Acute Gastroenteritis
+923,headache;throbbing_pain;sensitivity_to_sound,Migraine
+924,mucus_production;facial_pressure;fatigue;loss_of_smell;nasal_congestion,Sinusitis
+925,mucus_production;cough;sore_throat;runny_nose;fatigue;nasal_congestion;fever;mild_wheezing,Acute Bronchitis
+926,sneezing;nasal_congestion;loss_of_smell;itchy_eyes,Seasonal Allergies
+927,nasal_congestion;fatigue;sneezing;mucus_production,Common Cold
+928,nasal_congestion;itchy_eyes;watery_eyes;sensitivity_to_light,Seasonal Allergies
+929,fatigue;chills;nausea;diarrhea,Acute Gastroenteritis
+930,fever;fatigue;runny_nose;chills;headache;loss_of_appetite;body_aches;cough,Influenza (Flu)
+931,watery_eyes;runny_nose;nasal_congestion;sneezing;fatigue;sensitivity_to_light,Seasonal Allergies
+932,fatigue;cough;itchy_eyes;chills;headache;fever,Influenza (Flu)
+933,fatigue;nausea;abdominal_cramps;fever;loss_of_appetite;vomiting;diarrhea,Acute Gastroenteritis
+934,mucus_production;cough;fatigue;nasal_congestion,Acute Bronchitis
+935,diarrhea;abdominal_cramps;nausea;sore_throat;fatigue,Acute Gastroenteritis
+936,sensitivity_to_sound;throbbing_pain;headache;sensitivity_to_light;nausea,Migraine
+937,itchy_eyes;watery_eyes;sneezing;runny_nose;fever,Seasonal Allergies
+938,neck_stiffness;mild_wheezing;nasal_congestion;runny_nose;mucus_production;cough;fatigue,Acute Bronchitis
+939,cough;sneezing;watery_eyes;itchy_eyes;sore_throat,Seasonal Allergies
+940,headache;facial_pressure;mild_dizziness;neck_stiffness,Tension Headache
+941,fatigue;body_aches;headache;mild_wheezing;fever,Influenza (Flu)
+942,vomiting;headache,Tension Headache
+943,runny_nose;fatigue;loss_of_smell;headache;nasal_congestion;mucus_production;facial_pressure,Sinusitis
+944,itchy_eyes;runny_nose;mucus_production;facial_pressure;nausea;cough;sneezing;nasal_congestion;fatigue,Common Cold
+945,nausea;loss_of_appetite;vomiting;diarrhea;mild_dizziness;abdominal_cramps;fatigue,Acute Gastroenteritis
+946,sneezing;nasal_congestion;sensitivity_to_sound;sore_throat;neck_stiffness;fatigue;runny_nose;headache,Common Cold
+947,nausea;fever;abdominal_cramps;diarrhea;vomiting;loss_of_appetite,Acute Gastroenteritis
+948,sneezing;itchy_eyes;watery_eyes;body_aches,Seasonal Allergies
+949,fever;sore_throat;body_aches;loss_of_appetite;runny_nose;chills;headache;fatigue;vomiting,Influenza (Flu)
+950,loss_of_appetite;fatigue;nausea;diarrhea;abdominal_cramps;vomiting;mild_dizziness,Acute Gastroenteritis
+951,loss_of_appetite;body_aches;mucus_production;chills;fever;fatigue;nausea;headache,Influenza (Flu)
+952,sensitivity_to_sound;fatigue;mild_wheezing;neck_stiffness;headache,Tension Headache
+953,sore_throat;vomiting;sneezing;runny_nose;fatigue;body_aches;cough,Common Cold
+954,mild_dizziness;fatigue;facial_pressure;headache;neck_stiffness,Tension Headache
+955,sore_throat;runny_nose;sneezing;mucus_production,Common Cold
+956,runny_nose;fever;headache,Common Cold
+957,nasal_congestion;runny_nose;fatigue;itchy_eyes;watery_eyes;sneezing,Seasonal Allergies
+958,headache;cough;nasal_congestion;sensitivity_to_light;mucus_production;facial_pressure;loss_of_smell,Sinusitis
+959,loss_of_appetite;abdominal_cramps;fever;diarrhea;headache;vomiting;nausea,Acute Gastroenteritis
+960,fatigue;sore_throat;cough,Common Cold

@@ -1,0 +1,247 @@
+# HealthTrack AI — Machine Learning Symptom Checker
+
+> **Educational Disclaimer:** This application is for educational purposes only and is not a medical diagnosis. The underlying dataset is synthetically generated and has not been clinically validated. Always seek professional medical advice for health concerns.
+
+---
+
+## 1. Project Title and Overview
+
+**HealthTrack AI** is a clean, modular, end-to-end machine learning web application built with Python, Scikit-learn, and Streamlit. Given a user's selected symptoms, it encodes the input into a numerical multi-hot vector, runs a pre-trained multi-class Logistic Regression model, and displays the **top three** potential health-condition suggestions with confidence estimates and visual progress bars.
+
+It also enforces strict input validation, emergency red-flag symptom detection, graceful failure handling, zero collection of personally identifiable information (PII), and one-click CSV result downloads.
+
+---
+
+## 2. Problem Statement
+
+Beginners learning applied machine learning often struggle to bridge the gap between training a model in a notebook and deploying a safe, testable, user-facing application. At the same time, health-related ML demonstrations require strict safety boundaries so educational prototypes are never mistaken for clinical diagnostic tools.
+
+HealthTrack AI addresses both goals by implementing a transparent, explainable ML pipeline paired with a healthcare-themed Streamlit interface and explicit safety safeguards.
+
+---
+
+## 3. Project Objectives
+
+- Build a reproducible synthetic symptom-condition dataset across 8 distinct conditions.
+- Prevent data leakage by splitting training and testing sets before fitting the feature encoder.
+- Train and evaluate a multi-class **Logistic Regression** model using **multi-hot encoding**.
+- Persist the trained model and encoder using **Joblib** so the web app loads them once without retraining on every interaction.
+- Provide a clean Streamlit interface with input validation, emergency red-flag warnings, top-3 ranked predictions, and CSV export.
+- Verify correctness, edge cases, and safety rules using an automated **Pytest** suite.
+
+---
+
+## 4. Features
+
+- **Multi-Symptom Selection UI:** Clean, searchable multiselect input with a one-click **Clear Symptoms** button.
+- **Empty-Input Validation:** Blocks empty submissions before reaching the model and displays `"Please enter at least one symptom"`.
+- **Pre-Trained ML Inference:** Loads `models/symptom_model.joblib` at startup and ranks the top 3 conditions via `predict_proba()`.
+- **Confidence Visualization:** Displays ranked condition cards with percentage labels and progress bars, accompanied by a clear explanation that scores are non-clinical estimates.
+- **Emergency Red-Flag Safeguard:** Detects serious symptoms (`Chest Pain`, `Severe Breathing Difficulty`, `Sudden Weakness`, `Loss of Consciousness`), displays an urgent-care warning, and suppresses routine model predictions.
+- **Graceful Failure Handling:** Displays `"Unable to predict conditions at this time"` if the model cannot load or predictions cannot be generated.
+- **CSV Export:** Lets users download selected symptoms, predicted conditions, confidence scores, and timestamp without creating an account or storing PII.
+- **Model Evaluation Panel:** Displays accuracy, weighted precision, recall, F1-score, and the test confusion matrix inside the app.
+
+---
+
+## 5. Technologies Used
+
+- **Python 3.10+** — Core language
+- **Streamlit** — Interactive web interface
+- **Pandas & NumPy** — Dataset handling and numerical operations
+- **Scikit-learn** — `MultiLabelBinarizer`, `train_test_split`, `LogisticRegression`, classification metrics
+- **Joblib** — Model and preprocessing artifact serialization
+- **Pytest** — Unit and Streamlit UI integration testing
+
+---
+
+## 6. Project Folder Structure
+
+```text
+Health Tracker Ai/
+│
+├── app.py                              # Streamlit web application
+├── requirements.txt                    # Python dependencies
+├── README.md                           # Project documentation
+├── SUBMISSION_CHECKLIST.md             # Assessment verification checklist
+├── .gitignore                          # Git exclusions (.venv, __pycache__, etc.)
+│
+├── data/
+│   └── symptoms_dataset.csv            # Synthetic dataset (960 cases, 8 conditions)
+│
+├── models/
+│   ├── symptom_model.joblib            # Saved LogisticRegression + MultiLabelBinarizer
+│   └── model_metrics.json              # Held-out test evaluation metrics
+│
+├── docs/
+│   ├── TECHNICAL_EXPLANATION.md        # Beginner-friendly ML concepts guide
+│   └── DEMO_SCRIPT_AND_CHECKLIST.md    # Narrated demo + code walkthrough script
+│
+├── src/
+│   ├── __init__.py
+│   ├── config.py                       # Paths, constants, symptom lists, safety texts
+│   ├── generate_dataset.py             # Reproducible synthetic dataset generator
+│   ├── preprocessing.py                # Dataset loader, multi-hot encoder, red-flag checks
+│   ├── train_model.py                  # Training, evaluation, and Joblib persistence
+│   └── predict.py                      # Prediction pipeline, validation, CSV builder
+│
+└── tests/
+    ├── __init__.py
+    ├── test_app_logic.py               # Unit tests for dataset, ML, safety, CSV
+    └── test_ui_app.py                  # Streamlit AppTest UI integration tests
+```
+
+> **Note on structure:** `src/config.py`, `src/generate_dataset.py`, `models/model_metrics.json`, `tests/test_ui_app.py`, and `docs/` extend the baseline layout to keep constants centralized, separate synthetic data generation cleanly, and add automated UI verification.
+
+---
+
+## 7. Dataset Description
+
+- **File:** [`data/symptoms_dataset.csv`](data/symptoms_dataset.csv)
+- **Size:** 960 synthetic patient-case rows (120 balanced cases per condition)
+- **Features:** Combinations of 26 routine symptoms (e.g., `fever`, `cough`, `runny_nose`, `throbbing_pain`, `facial_pressure`, `nausea`) stored as semicolon-separated strings
+- **Target Labels (8 conditions):**
+  1. `Common Cold`
+  2. `Influenza (Flu)`
+  3. `Seasonal Allergies`
+  4. `Acute Gastroenteritis`
+  5. `Migraine`
+  6. `Tension Headache`
+  7. `Acute Bronchitis`
+  8. `Sinusitis`
+- **Generation Method:** [`src/generate_dataset.py`](src/generate_dataset.py) samples symptoms per condition using probabilistic symptom profiles plus baseline noise (`0.03`) with fixed seed `42`, ensuring realistic symptom overlap across conditions.
+- **Limitation:** The dataset is synthetic and **not** derived from real medical records or clinical studies.
+
+---
+
+## 8. Machine Learning Algorithm Explanation
+
+HealthTrack AI uses **Multi-Class Logistic Regression** (`sklearn.linear_model.LogisticRegression`):
+
+- For each of the 8 conditions, the classifier learns a linear weight per symptom feature plus an intercept.
+- Given a multi-hot symptom vector, it computes class scores and converts them via the **softmax** function inside `predict_proba()` into normalized scores summing to `1.0`.
+- Logistic Regression was chosen because it is fast, transparent, well-suited for binary multi-hot tabular features, and easy to explain in technical evaluations.
+
+---
+
+## 9. Data Preprocessing Explanation
+
+Implemented in [`src/preprocessing.py`](src/preprocessing.py):
+
+1. **Normalization & Parsing:** Symptom strings are split, trimmed, lowercased into `snake_case`, and deduplicated.
+2. **Multi-Hot Encoding (`MultiLabelBinarizer`):** Converts each sample's list of symptoms into a fixed-length binary vector of `0`s and `1`s (one column per known symptom).
+3. **Leakage Prevention:** `MultiLabelBinarizer` is fitted **strictly on the training split** (`X_train_raw`) after `train_test_split`, then applied to `X_test_raw` and live user inputs.
+4. **Unsupported Symptom Safety:** Any unrecognized symptom string outside `encoder.classes_` is filtered cleanly without crashing.
+
+---
+
+## 10. Model Training and Evaluation Process
+
+Implemented in [`src/train_model.py`](src/train_model.py):
+
+1. Loads `data/symptoms_dataset.csv` (or generates it if missing).
+2. Splits data 80% train (768 rows) / 20% test (192 rows) using `stratify=y` and `random_state=42`.
+3. Fits `MultiLabelBinarizer` on training data and trains `LogisticRegression(max_iter=1000, random_state=42)`.
+4. Evaluates on the held-out test set using Accuracy, Precision, Recall, F1-score, and Confusion Matrix.
+5. Saves `{"model", "encoder", "classes", "known_symptoms", "random_seed", "metrics"}` to `models/symptom_model.joblib` and saves metrics to `models/model_metrics.json`.
+
+**Observed Test-Set Results (Synthetic Split):**
+- **Accuracy:** `0.9531` (95.31%)
+- **Precision (Weighted):** `0.9565`
+- **Recall (Weighted):** `0.9531`
+- **F1-Score (Weighted):** `0.9519`
+
+> *Reminder:* Performance on synthetic test rows reflects separability of the generated symptom profiles and does **not** represent clinical diagnostic accuracy on real patients.
+
+---
+
+## 11. How Predictions Are Generated
+
+Implemented in [`src/predict.py`](src/predict.py):
+
+1. **Empty Check:** Rejects empty selections immediately with `"Please enter at least one symptom"`.
+2. **Emergency Check:** Checks for red-flag symptoms (`chest_pain`, `severe_breathing_difficulty`, `sudden_weakness`, `loss_of_consciousness`). If any are present, triggers the urgent-care warning and skips routine prediction.
+3. **Encoding & `predict_proba()`:** Transforms known symptoms into a multi-hot row vector and calls `model.predict_proba(features)[0]`.
+4. **Ranking:** Pairs each condition label with its probability score, sorts descending, and returns the **top 3** conditions.
+5. **Failure Fallback:** Returns `"Unable to predict conditions at this time"` if the model is missing, fails during inference, or receives only unsupported symptoms.
+
+---
+
+## 12. Installation Instructions (Windows PowerShell)
+
+```powershell
+# 1. Navigate into the project directory
+cd "c:\Users\intur\Desktop\Health Tracker Ai"
+
+# 2. Create and activate a virtual environment
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+# 3. Install dependencies
+pip install -r requirements.txt
+```
+
+---
+
+## 13. How to Run the Application
+
+```powershell
+# (Optional) Regenerate dataset and retrain the saved model
+python -m src.generate_dataset
+python -m src.train_model
+
+# Launch the Streamlit web app
+streamlit run app.py
+```
+
+Open the local URL shown in the terminal (typically `http://localhost:8501`).
+
+---
+
+## 14. Example Usage
+
+1. **Empty Submission Test:** Click **Predict** with no symptoms selected -> displays `Please enter at least one symptom`.
+2. **Routine Prediction:** Select `Fever`, `Chills`, `Body / Muscle Aches`, `Fatigue / Tiredness`, and `Cough` -> click **Predict** -> displays top 3 ranked conditions (led by `Influenza (Flu)`) with percentage scores and progress bars.
+3. **Save Results:** Click **Download Results as CSV** to export `healthtrack_ai_results.csv` with timestamp, selected symptoms, predicted conditions, and confidence scores.
+4. **Reset:** Click **Clear Symptoms** to reset the input and results.
+5. **Emergency Warning:** Select `Chest Pain (Emergency Red Flag)` -> click **Predict** -> displays an urgent-care warning and suppresses routine predictions.
+
+---
+
+## 15. Testing Instructions
+
+Run the complete automated unit + Streamlit UI test suite:
+
+```powershell
+pytest -v
+```
+
+---
+
+## 16. Limitations and Safety Disclaimer
+
+- **Educational Purpose Only:** This application is for educational purposes only and is not a medical diagnosis.
+- **Synthetic Data:** Generated probabilistically; not clinically validated and cannot capture patient history, age, vitals, lab results, or symptom severity/duration.
+- **Non-Clinical Scores:** Confidence percentages are relative Logistic Regression softmax outputs on synthetic patterns, not medical probabilities.
+- **Medical Advice:** Never use this tool to diagnose, treat, or rule out a disease. Always consult a qualified healthcare professional, and seek immediate emergency care for serious symptoms.
+- **Privacy:** No accounts, personal data, or external API calls are used.
+
+---
+
+## 17. Future Improvements
+
+- Add symptom severity and duration weighting (without collecting PII).
+- Support probability calibration curves and cross-validation reporting.
+- Add multi-language symptom labels and accessibility enhancements.
+- Explore clinician-curated public benchmark datasets (with proper licensing and validation) for research comparisons.
+
+---
+
+## 18. AI Tools Usage
+
+> *Note for evaluator / submission review: Update this disclosure if you make additional manual edits before final submission.*
+
+- **AI Tools Used:** Antigravity AI coding assistant (Google Deepmind).
+- **AI-Assisted Parts:** Initial project scaffolding, synthetic dataset generation logic (`src/generate_dataset.py`), preprocessing and Logistic Regression pipeline (`src/preprocessing.py`, `src/train_model.py`, `src/predict.py`), Streamlit UI (`app.py`), automated Pytest tests (`tests/`), and draft documentation (`README.md`, `docs/`, `SUBMISSION_CHECKLIST.md`).
+- **Automated Execution & Verification Performed:** Dependencies were installed in `.venv`, the synthetic dataset was generated, the Logistic Regression model was trained and evaluated on a held-out split, and all automated unit and Streamlit UI tests were executed with `pytest -v`.
+- **Manual Review / Changes (to be verified by submitter):** *[Submitter: review all source files, test the Streamlit app in your browser, record your demo video, and record any manual adjustments you make here.]*
