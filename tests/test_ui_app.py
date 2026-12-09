@@ -79,18 +79,120 @@ def test_ui_emergency_symptom_blocks_routine_predictions():
 
         markdown_text = "\n".join(m.value for m in at.markdown)
         assert "Immediate Medical Attention Recommended" in markdown_text
+        assert (
+            "Please seek immediate medical attention or contact your local emergency services (112 in India) right away."
+            in markdown_text
+        )
+        assert "911" not in markdown_text
         assert len(at.get("progress")) == 0
 
 
-def test_ui_missing_model_shows_exact_failure_message(monkeypatch, tmp_path):
-    """If the model artifact is missing, the UI displays the exact failure message."""
+def test_ui_missing_or_corrupted_model_shows_exact_failure_message(monkeypatch, tmp_path):
+    """Missing or corrupted model files fail cleanly without tracebacks and offer recovery."""
     import src.config as config
 
+    # Case 1: Missing model file
     monkeypatch.setattr(config, "MODEL_PATH", tmp_path / "nonexistent_model.joblib")
+    at_missing = AppTest.from_file(APP_FILE, default_timeout=15)
+    at_missing.run()
+    assert not at_missing.exception
+    assert PREDICTION_FAILURE_ERROR in [e.value for e in at_missing.error]
+    assert EDUCATIONAL_DISCLAIMER in [i.value for i in at_missing.info]
+    assert any(b.label == "Generate Dataset & Train Model" for b in at_missing.button)
 
+    # Case 2: Corrupted model file + corrupted metrics JSON
+    corrupted_model = tmp_path / "corrupted_model.joblib"
+    corrupted_model.write_bytes(b"corrupted-binary-payload")
+    corrupted_metrics = tmp_path / "corrupted_metrics.json"
+    corrupted_metrics.write_text("{invalid json", encoding="utf-8")
+
+    monkeypatch.setattr(config, "MODEL_PATH", corrupted_model)
+    monkeypatch.setattr(config, "METRICS_PATH", corrupted_metrics)
+    at_corrupted = AppTest.from_file(APP_FILE, default_timeout=15)
+    at_corrupted.run()
+    assert not at_corrupted.exception
+    assert PREDICTION_FAILURE_ERROR in [e.value for e in at_corrupted.error]
+    assert EDUCATIONAL_DISCLAIMER in [i.value for i in at_corrupted.info]
+    assert any(b.label == "Generate Dataset & Train Model" for b in at_corrupted.button)
+    all_text = "\n".join(
+        [e.value for e in at_corrupted.error]
+        + [w.value for w in at_corrupted.warning]
+        + [m.value for m in at_corrupted.markdown]
+    )
+    assert "Traceback" not in all_text
+
+
+def test_ui_missing_or_corrupted_metrics_with_valid_model(monkeypatch, tmp_path):
+    """Missing or corrupted metrics JSON shows fallback notice while app stays usable."""
+    import joblib
+    from sklearn.linear_model import LogisticRegression
+    import src.config as config
+    from src.preprocessing import fit_symptom_encoder
+
+    encoder, X = fit_symptom_encoder(
+        [["fever", "chills"], ["sneezing", "itchy_eyes"], ["headache", "nausea"]]
+    )
+    model = LogisticRegression(random_state=42)
+    model.fit(X, ["Influenza (Flu)", "Seasonal Allergies", "Migraine"])
+
+    valid_model_path = tmp_path / "valid_no_metrics.joblib"
+    joblib.dump({"model": model, "encoder": encoder, "classes": list(model.classes_)}, valid_model_path)
+    monkeypatch.setattr(config, "MODEL_PATH", valid_model_path)
+
+    # Case 1: Missing metrics JSON
+    monkeypatch.setattr(config, "METRICS_PATH", tmp_path / "missing_metrics.json")
+    at_missing_metrics = AppTest.from_file(APP_FILE, default_timeout=15)
+    at_missing_metrics.run()
+    assert not at_missing_metrics.exception
+    assert (
+        "Evaluation metrics are not available yet. Train the model to view metrics."
+        in [i.value for i in at_missing_metrics.info]
+    )
+
+    # Case 2: Corrupted metrics JSON — UI still predicts normally
+    corrupted_metrics = tmp_path / "corrupted_metrics.json"
+    corrupted_metrics.write_text("{invalid json", encoding="utf-8")
+    monkeypatch.setattr(config, "METRICS_PATH", corrupted_metrics)
+
+    at_corrupted_metrics = AppTest.from_file(APP_FILE, default_timeout=15)
+    at_corrupted_metrics.run()
+    assert not at_corrupted_metrics.exception
+    assert (
+        "Evaluation metrics are not available yet. Train the model to view metrics."
+        in [i.value for i in at_corrupted_metrics.info]
+    )
+
+    at_corrupted_metrics.multiselect[0].select("fever")
+    predict_btn = [b for b in at_corrupted_metrics.button if b.label == "Predict"][0]
+    predict_btn.click().run()
+    assert not at_corrupted_metrics.exception
+    assert len(at_corrupted_metrics.get("progress")) == 3
+
+
+def test_ui_fewer_than_three_classes(monkeypatch, tmp_path):
+    """UI handles models with fewer than 3 classes cleanly without hardcoding Top 3."""
+    import joblib
+    from sklearn.linear_model import LogisticRegression
+    import src.config as config
+    from src.preprocessing import fit_symptom_encoder
+
+    encoder, X = fit_symptom_encoder([["fever", "chills"], ["sneezing", "itchy_eyes"]])
+    model = LogisticRegression(random_state=42)
+    model.fit(X, ["Class A", "Class B"])
+
+    two_class_path = tmp_path / "two_class.joblib"
+    joblib.dump({"model": model, "encoder": encoder, "classes": list(model.classes_)}, two_class_path)
+
+    monkeypatch.setattr(config, "MODEL_PATH", two_class_path)
     at = AppTest.from_file(APP_FILE, default_timeout=15)
     at.run()
     assert not at.exception
 
-    errors = [e.value for e in at.error]
-    assert PREDICTION_FAILURE_ERROR in errors
+    at.multiselect[0].select("fever")
+    predict_btn = [b for b in at.button if b.label == "Predict"][0]
+    predict_btn.click().run()
+    assert not at.exception
+
+    subheaders = "\n".join(s.value for s in at.subheader)
+    assert "Top 2 Suggested Conditions" in subheaders
+    assert len(at.get("progress")) == 2

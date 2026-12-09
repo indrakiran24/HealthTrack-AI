@@ -34,7 +34,7 @@ MEDICAL_ADVICE_WARNING = (
 EMERGENCY_WARNING_MESSAGE = (
     "URGENT CARE WARNING: You selected one or more potentially serious emergency symptoms. "
     "Do not use this educational tool for emergency assessment. Please seek immediate medical "
-    "attention or contact your local emergency services (e.g., call 911) right away."
+    "attention or contact your local emergency services right away."
 )
 
 # Routine symptoms supported by the ML model (normalized snake_case keys)

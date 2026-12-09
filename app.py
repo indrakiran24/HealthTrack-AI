@@ -1,5 +1,6 @@
 """Streamlit web interface for HealthTrack AI — Educational ML Symptom Checker."""
 
+import html
 import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -14,7 +15,6 @@ from src.config import (
     EMERGENCY_WARNING_MESSAGE,
     EMPTY_INPUT_ERROR,
     MEDICAL_ADVICE_WARNING,
-    METRICS_PATH,
     PREDICTION_FAILURE_ERROR,
     SYNTHETIC_DATA_NOTICE,
     format_symptom_name,
@@ -107,6 +107,23 @@ CUSTOM_CSS = """
         color: #475569;
         font-size: 0.88rem;
     }
+    @media (max-width: 640px) {
+        .hero-header {
+            padding: 1.1rem 1rem;
+        }
+        .hero-header h1 {
+            font-size: 1.45rem;
+        }
+        .disclaimer-banner,
+        .emergency-banner,
+        .prediction-card {
+            padding: 0.85rem 0.95rem;
+        }
+        .prediction-title,
+        .prediction-score {
+            font-size: 1rem;
+        }
+    }
 </style>
 """
 
@@ -122,14 +139,19 @@ def get_cached_model_artifact(model_path_str: str) -> Optional[Dict[str, Any]]:
 
 def load_evaluation_metrics(
     artifact: Optional[Dict[str, Any]],
-    metrics_path: Path = METRICS_PATH,
+    metrics_path: Optional[Path] = None,
 ) -> Optional[Dict[str, Any]]:
     """Load saved evaluation metrics from the artifact or JSON file."""
     if artifact and isinstance(artifact.get("metrics"), dict):
         return artifact["metrics"]
-    if metrics_path.exists():
-        with open(metrics_path, "r", encoding="utf-8") as f:
-            return json.load(f)
+    target_path = metrics_path or config.METRICS_PATH
+    if target_path.exists():
+        try:
+            with open(target_path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                return data if isinstance(data, dict) else None
+        except (OSError, json.JSONDecodeError, ValueError):
+            return None
     return None
 
 
@@ -196,16 +218,18 @@ def render_sidebar(metrics: Optional[Dict[str, Any]]) -> None:
 def render_prediction_results(result: PredictionResult) -> None:
     """Render emergency warnings, error states, or ranked prediction cards + CSV download."""
     if result.is_emergency:
-        flagged = ", ".join(
-            format_symptom_name(s).replace(" (Emergency Red Flag)", "")
-            for s in result.emergency_symptoms
+        flagged = html.escape(
+            ", ".join(
+                format_symptom_name(s).replace(" (Emergency Red Flag)", "")
+                for s in result.emergency_symptoms
+            )
         )
         st.markdown(
             f"""
             <div class="emergency-banner">
                 <h3>🚨 Immediate Medical Attention Recommended</h3>
                 <p><strong>Flagged symptom(s):</strong> {flagged}</p>
-                <p>{EMERGENCY_WARNING_MESSAGE}</p>
+                <p>{html.escape(EMERGENCY_WARNING_MESSAGE)}</p>
             </div>
             """,
             unsafe_allow_html=True,
@@ -219,7 +243,9 @@ def render_prediction_results(result: PredictionResult) -> None:
         st.error(result.error_message or PREDICTION_FAILURE_ERROR)
         return
 
-    st.subheader("Top 3 Suggested Conditions (Educational Estimates)")
+    num_predictions = len(result.predictions)
+    condition_word = "Condition" if num_predictions == 1 else "Conditions"
+    st.subheader(f"Top {num_predictions} Suggested {condition_word} (Educational Estimates)")
     st.caption(
         f"Generated at {result.timestamp} • {SYNTHETIC_DATA_NOTICE}"
     )
@@ -230,7 +256,7 @@ def render_prediction_results(result: PredictionResult) -> None:
 
     for item in result.predictions:
         rank = item["rank"]
-        condition = item["condition"]
+        condition = html.escape(str(item["condition"]))
         confidence = float(item["confidence"])
         confidence_pct = float(item["confidence_pct"])
         card_class = "prediction-card top-rank" if rank == 1 else "prediction-card"
@@ -343,11 +369,17 @@ def main() -> None:
             "dataset and train the model once."
         )
         if st.button("Generate Dataset & Train Model", type="primary"):
-            with st.spinner("Generating synthetic dataset and training Logistic Regression model..."):
-                train_and_evaluate()
-                get_cached_model_artifact.clear()
-            st.success("Model trained and saved successfully. Reloading application...")
-            st.rerun()
+            trained_ok = False
+            try:
+                with st.spinner("Generating synthetic dataset and training Logistic Regression model..."):
+                    train_and_evaluate()
+                    get_cached_model_artifact.clear()
+                trained_ok = True
+            except Exception:
+                st.error(PREDICTION_FAILURE_ERROR)
+            if trained_ok:
+                st.success("Model trained and saved successfully. Reloading application...")
+                st.rerun()
         return
 
     st.subheader("1. Select Your Symptoms")

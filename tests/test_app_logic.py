@@ -1,9 +1,12 @@
 """Automated Pytest suite for HealthTrack AI core logic and safety checks."""
 
 from pathlib import Path
+import subprocess
+import sys
 from unittest.mock import MagicMock
 import pandas as pd
 import pytest
+from sklearn.linear_model import LogisticRegression
 
 from src.config import (
     EMERGENCY_SYMPTOMS,
@@ -21,6 +24,7 @@ from src.preprocessing import (
     detect_emergency_symptoms,
     fit_symptom_encoder,
     load_dataset,
+    parse_symptom_string,
     transform_symptoms,
 )
 from src.train_model import train_and_evaluate
@@ -164,7 +168,7 @@ def test_unknown_or_unsupported_symptom_handling(trained_environment):
 
 
 def test_prediction_failure_handling(tmp_path):
-    """11. Missing model or broken predict_proba returns exact failure message."""
+    """11. Missing, corrupted, or failing model returns exact failure message."""
     missing_model_result = predict_conditions(
         selected_symptoms=["fever", "cough"],
         model_artifact=None,
@@ -172,6 +176,16 @@ def test_prediction_failure_handling(tmp_path):
     )
     assert missing_model_result.success is False
     assert missing_model_result.error_message == PREDICTION_FAILURE_ERROR
+
+    corrupted_path = tmp_path / "corrupted_model.joblib"
+    corrupted_path.write_bytes(b"not-a-valid-joblib-pickle-payload")
+    corrupted_result = predict_conditions(
+        selected_symptoms=["fever", "cough"],
+        model_artifact=None,
+        model_path=corrupted_path,
+    )
+    assert corrupted_result.success is False
+    assert corrupted_result.error_message == PREDICTION_FAILURE_ERROR
 
     broken_model = MagicMock()
     broken_model.predict_proba.side_effect = RuntimeError("Simulated inference failure")
@@ -185,6 +199,62 @@ def test_prediction_failure_handling(tmp_path):
     )
     assert failure_result.success is False
     assert failure_result.error_message == PREDICTION_FAILURE_ERROR
+
+
+def test_fewer_than_three_classes_handled_gracefully():
+    """Models with fewer than 3 classes return available ranked predictions cleanly."""
+    train_samples = [["fever", "chills"], ["sneezing", "itchy_eyes"], ["fever", "fatigue"], ["sneezing", "runny_nose"]]
+    y = ["Condition A", "Condition B", "Condition A", "Condition B"]
+    encoder, X_train = fit_symptom_encoder(train_samples)
+    model = LogisticRegression(random_state=RANDOM_SEED)
+    model.fit(X_train, y)
+
+    artifact = {"model": model, "encoder": encoder}
+    result = predict_conditions(["fever", "chills"], model_artifact=artifact, top_k=3)
+    assert result.success is True
+    assert len(result.predictions) == 2
+    assert result.predictions[0]["confidence"] >= result.predictions[1]["confidence"]
+
+
+def test_preprocessing_during_prediction_matches_training(trained_environment):
+    """10. Inference normalization and multi-hot encoding match training pipeline exactly."""
+    artifact = trained_environment["artifact"]
+    encoder = artifact["encoder"]
+
+    raw_string = "Fever; body aches; sore-throat; Fever"
+    parsed_train_style = parse_symptom_string(raw_string)
+    X_train_style = transform_symptoms(encoder, [parsed_train_style])
+
+    raw_ui_inputs = ["Fever", "body aches", "sore-throat", "fever"]
+    result = predict_conditions(selected_symptoms=raw_ui_inputs, model_artifact=artifact)
+    assert result.success is True
+    assert result.known_symptoms_used == parsed_train_style
+
+    expected_probs = artifact["model"].predict_proba(X_train_style)[0]
+    expected_top = sorted(
+        zip(artifact["model"].classes_, expected_probs),
+        key=lambda item: float(item[1]),
+        reverse=True,
+    )[:3]
+    assert [p["condition"] for p in result.predictions] == [str(c) for c, _ in expected_top]
+
+
+def test_clean_startup_from_project_root():
+    """12. Fresh Python process imports app and predicts from saved artifact cleanly."""
+    project_root = Path(__file__).resolve().parent.parent
+    code = (
+        "from src.predict import predict_conditions; "
+        "res = predict_conditions(['fever', 'cough', 'chills']); "
+        "assert res.success and len(res.predictions) >= 3"
+    )
+    completed = subprocess.run(
+        [sys.executable, "-c", code],
+        cwd=str(project_root),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert completed.returncode == 0, completed.stderr
 
 
 def test_emergency_symptom_handling(trained_environment):

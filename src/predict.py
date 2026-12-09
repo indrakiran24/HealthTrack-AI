@@ -100,6 +100,14 @@ def predict_conditions(
             timestamp=timestamp,
         )
 
+    if top_k < 1:
+        return PredictionResult(
+            success=False,
+            selected_symptoms=cleaned_input,
+            error_message=PREDICTION_FAILURE_ERROR,
+            timestamp=timestamp,
+        )
+
     # 3. Load artifact and execute predict_proba() safely
     try:
         artifact = model_artifact if model_artifact is not None else load_model_artifact(model_path)

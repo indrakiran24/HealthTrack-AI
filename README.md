@@ -170,18 +170,20 @@ Implemented in [`src/predict.py`](src/predict.py):
 
 ---
 
-## 12. Installation Instructions (Windows PowerShell)
+## 12. Installation Instructions
 
-```powershell
-# 1. Navigate into the project directory
-cd "C:\path\to\Health Tracker Ai"
+Run all commands from the project root directory:
 
-# 2. Create and activate a virtual environment
+```bash
+# 1. Create a virtual environment
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
 
-# If Windows PowerShell blocks Activate.ps1, allow scripts for this session only:
-# Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass; .\.venv\Scripts\Activate.ps1
+# 2. Activate the virtual environment
+# On Windows PowerShell:
+.\.venv\Scripts\Activate.ps1
+# (If PowerShell blocks script execution, run: Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass)
+# On macOS / Linux:
+# source .venv/bin/activate
 
 # 3. Install dependencies
 pip install -r requirements.txt
@@ -189,65 +191,85 @@ pip install -r requirements.txt
 
 ---
 
-## 13. How to Run the Application
+## 13. How to Generate the Dataset
 
-```powershell
-# (Optional) Regenerate dataset and retrain the saved model
+To regenerate the 960-row synthetic dataset (`data/symptoms_dataset.csv`):
+
+```bash
 python -m src.generate_dataset
-python -m src.train_model
+```
 
-# Launch the Streamlit web app
+---
+
+## 14. How to Train the Model
+
+To train the Logistic Regression classifier, evaluate on the stratified 20% test split, and save `models/symptom_model.joblib` and `models/model_metrics.json`:
+
+```bash
+python -m src.train_model
+```
+
+---
+
+## 15. How to Run the Streamlit Application
+
+```bash
 streamlit run app.py
 ```
 
-Open the local URL shown in the terminal (typically `http://localhost:8501`).
+Open the local URL displayed in the terminal (typically `http://localhost:8501`).
 
 ---
 
-## 14. Example Usage
+## 16. How to Execute Automated Tests
 
-1. **Empty Submission Test:** Click **Predict** with no symptoms selected -> displays `Please enter at least one symptom`.
-2. **Routine Prediction:** Select `Fever`, `Chills`, `Body / Muscle Aches`, `Fatigue / Tiredness`, and `Cough` -> click **Predict** -> displays top 3 ranked conditions (led by `Influenza (Flu)`) with percentage scores and progress bars.
-3. **Save Results:** Click **Download Results as CSV** to export `healthtrack_ai_results.csv` with timestamp, selected symptoms, predicted conditions, and confidence scores.
-4. **Reset:** Click **Clear Symptoms** to reset the input and results.
-5. **Emergency Warning:** Select `Chest Pain (Emergency Red Flag)` -> click **Predict** -> displays an urgent-care warning and suppresses routine predictions.
+Run the full Pytest unit and Streamlit UI integration test suite:
 
----
-
-## 15. Testing Instructions
-
-Run the complete automated unit + Streamlit UI test suite:
-
-```powershell
+```bash
 pytest -v
 ```
 
 ---
 
-## 16. Limitations and Safety Disclaimer
+## 17. Example Symptom Input and Sample Output
+
+- **Sample Input:** `Fever`, `Chills`, `Body / Muscle Aches`, `Fatigue / Tiredness`, `Cough`
+- **Sample Output (top 3 model-generated estimates):**
+  1. `Influenza (Flu)` — `95.2%` (`0.9522`)
+  2. `Acute Bronchitis` — `4.1%` (`0.0411`)
+  3. `Acute Gastroenteritis` — `0.2%` (`0.0024`)
+- **Validation & Safety Checks:**
+  - Submitting with no symptoms displays: `Please enter at least one symptom`
+  - Missing/corrupted model or unsupported-only symptoms display: `Unable to predict conditions at this time`
+  - Selecting an emergency symptom (e.g., `Chest Pain`) triggers an urgent-care warning and suppresses routine model predictions.
+  - Clicking **Download Results as CSV** exports `healthtrack_ai_results.csv` with timestamp, selected symptoms, rank, predicted conditions, confidence scores, and educational notice.
+
+---
+
+## 18. Limitations and Safety Disclaimer
 
 - **Educational Purpose Only:** This application is for educational purposes only and is not a medical diagnosis.
 - **Synthetic Data:** Generated probabilistically; not clinically validated and cannot capture patient history, age, vitals, lab results, or symptom severity/duration.
-- **Non-Clinical Scores:** Confidence percentages are relative Logistic Regression softmax outputs on synthetic patterns, not medical probabilities.
+- **Un-Calibrated Scores:** Confidence percentages are relative Logistic Regression softmax outputs (`predict_proba()`) on synthetic patterns—not calibrated clinical probabilities.
 - **Medical Advice:** Never use this tool to diagnose, treat, or rule out a disease. Always consult a qualified healthcare professional, and seek immediate emergency care for serious symptoms.
 - **Privacy:** No accounts, personal data, or external API calls are used.
 
 ---
 
-## 17. Future Improvements
+## 19. Future Improvements
 
 - Add symptom severity and duration weighting (without collecting PII).
-- Support probability calibration curves and cross-validation reporting.
+- Support probability calibration curves (`CalibratedClassifierCV`) and cross-validation reporting.
 - Add multi-language symptom labels and accessibility enhancements.
 - Explore clinician-curated public benchmark datasets (with proper licensing and validation) for research comparisons.
 
 ---
 
-## 18. AI Tools Usage
+## 20. AI Tools Usage
 
 > _Note for evaluator / submission review: Update this disclosure if you make additional manual edits before final submission._
 
 - **AI Tools Used:** Google Antigravity.
-- **AI-Assisted Parts:** Initial project scaffolding, synthetic dataset generation logic (`src/generate_dataset.py`), preprocessing and Logistic Regression pipeline (`src/preprocessing.py`, `src/train_model.py`, `src/predict.py`), Streamlit UI (`app.py`), automated Pytest tests (`tests/`), and draft documentation (`README.md`, `docs/`, `SUBMISSION_CHECKLIST.md`).
-- **Automated Execution & Verification Performed:** Dependencies were installed in `.venv`, the synthetic dataset was generated, the Logistic Regression model was trained and evaluated on a held-out split, and all automated unit and Streamlit UI tests were executed with `pytest -v`.
-- **Manual Review / Changes (to be verified by submitter):** _[Submitter: review all source files, test the Streamlit app in your browser, record your demo video, and record any manual adjustments you make here.]_
+- **AI-Assisted Parts:** Project scaffolding, synthetic dataset generator (`src/generate_dataset.py`), preprocessing and Logistic Regression pipeline (`src/preprocessing.py`, `src/train_model.py`, `src/predict.py`), Streamlit UI (`app.py`, `.streamlit/config.toml`), automated Pytest suites (`tests/`), technical audit fixes, and documentation (`README.md`, `docs/`, `SUBMISSION_CHECKLIST.md`).
+- **Automated Verification Performed:** Executed `pip check`, dataset generation (`python -m src.generate_dataset`), model training and metric recalculation (`python -m src.train_model`), full Pytest unit and `AppTest` UI suites (`pytest -v`), and live Streamlit HTTP health verification.
+- **Manual Review / Changes (by submitter):** _[Submitter: review all source files, test the interactive UI and CSV download in your desktop browser, record your demo video, and document any manual changes made here.]_
