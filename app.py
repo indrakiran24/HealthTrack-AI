@@ -208,7 +208,8 @@ def render_sidebar(metrics: Optional[Dict[str, Any]]) -> None:
             st.subheader("Synthetic Test Metrics")
             col_a, col_b = st.columns(2)
             col_a.metric("Accuracy", f"{metrics['accuracy'] * 100:.1f}%")
-            col_b.metric("F1 (Weighted)", f"{metrics['f1_weighted'] * 100:.1f}%")
+            col_b.metric("F1 (Weighted)",
+                         f"{metrics['f1_weighted'] * 100:.1f}%")
             st.caption(
                 f"Evaluated on {metrics['test_size']} held-out synthetic cases "
                 f"across {metrics['num_classes']} conditions."
@@ -245,7 +246,8 @@ def render_prediction_results(result: PredictionResult) -> None:
 
     num_predictions = len(result.predictions)
     condition_word = "Condition" if num_predictions == 1 else "Conditions"
-    st.subheader(f"Top {num_predictions} Suggested {condition_word} (Educational Estimates)")
+    st.subheader(
+        f"Top {num_predictions} Suggested {condition_word} (Educational Estimates)")
     st.caption(
         f"Generated at {result.timestamp} • {SYNTHETIC_DATA_NOTICE}"
     )
@@ -297,7 +299,8 @@ def render_model_evaluation_section(metrics: Optional[Dict[str, Any]]) -> None:
     """Render an expandable model evaluation and limitations section."""
     with st.expander("Model Evaluation & Synthetic Dataset Details", expanded=False):
         if not metrics:
-            st.info("Evaluation metrics are not available yet. Train the model to view metrics.")
+            st.info(
+                "Evaluation metrics are not available yet. Train the model to view metrics.")
             return
 
         st.markdown(
@@ -306,7 +309,8 @@ def render_model_evaluation_section(metrics: Optional[Dict[str, Any]]) -> None:
         )
         m1, m2, m3, m4 = st.columns(4)
         m1.metric("Accuracy", f"{metrics['accuracy']:.4f}")
-        m2.metric("Precision (Weighted)", f"{metrics['precision_weighted']:.4f}")
+        m2.metric("Precision (Weighted)",
+                  f"{metrics['precision_weighted']:.4f}")
         m3.metric("Recall (Weighted)", f"{metrics['recall_weighted']:.4f}")
         m4.metric("F1-Score (Weighted)", f"{metrics['f1_weighted']:.4f}")
 
@@ -378,7 +382,8 @@ def main() -> None:
             except Exception:
                 st.error(PREDICTION_FAILURE_ERROR)
             if trained_ok:
-                st.success("Model trained and saved successfully. Reloading application...")
+                st.success(
+                    "Model trained and saved successfully. Reloading application...")
                 st.rerun()
         return
 
@@ -398,7 +403,8 @@ def main() -> None:
     )
 
     btn_col1, btn_col2, _ = st.columns([1.2, 1.2, 4.6])
-    predict_clicked = btn_col1.button("Predict", type="primary", width="stretch")
+    predict_clicked = btn_col1.button(
+        "Predict", type="primary", width="stretch")
     btn_col2.button(
         "Clear Symptoms",
         on_click=clear_symptom_selection,
@@ -406,7 +412,8 @@ def main() -> None:
     )
 
     if predict_clicked:
-        current_selection: List[str] = list(st.session_state.get("selected_symptom_keys", []))
+        current_selection: List[str] = list(
+            st.session_state.get("selected_symptom_keys", []))
         if not current_selection:
             # Validate before reaching the ML model
             st.session_state["validation_error"] = EMPTY_INPUT_ERROR
@@ -421,7 +428,8 @@ def main() -> None:
     if st.session_state.get("validation_error"):
         st.warning(st.session_state["validation_error"])
 
-    last_result: Optional[PredictionResult] = st.session_state.get("last_result")
+    last_result: Optional[PredictionResult] = st.session_state.get(
+        "last_result")
     if last_result is not None:
         st.divider()
         st.subheader("2. Prediction Results")

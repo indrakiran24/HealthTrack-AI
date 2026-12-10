@@ -80,7 +80,9 @@ def test_ui_emergency_symptom_blocks_routine_predictions():
         markdown_text = "\n".join(m.value for m in at.markdown)
         assert "Immediate Medical Attention Recommended" in markdown_text
         assert (
-            "Please seek immediate medical attention or contact your local emergency services (112 in India) right away."
+            "URGENT CARE WARNING: You selected one or more potentially serious emergency symptoms. "
+            "Do not use this educational tool for emergency assessment. Please seek immediate medical "
+            "attention or contact your local emergency services right away."
             in markdown_text
         )
         assert "911" not in markdown_text
